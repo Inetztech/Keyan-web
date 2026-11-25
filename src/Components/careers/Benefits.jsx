@@ -34,16 +34,16 @@ const stagger = (gap = 0.08, delay = 0) => ({
 /* ---------------------------------------------------------------------- */
 const Benefits = ({ benefits, accents, images }) => {
   return (
-    <section id="benefits" className="relative py-16 sm:py-24 lg:py-32 bg-white overflow-hidden flex items-center">
+    <section id="benefits" className="relative py-16 sm:py-20 lg:py-24 bg-white flex items-center">
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center lg:h-[75vh]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           
           {/* LEFT PANEL: CONTENT & GRID */}
-          <div className="lg:col-span-7 flex flex-col justify-center h-full order-2 lg:order-1">
+          <div className="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1">
             <motion.div
               initial="hidden"
               whileInView="show"
-              viewport={{ once: true, margin: '-100px' }}
+              viewport={{ once: true, margin: '-60px' }}
               variants={stagger(0.06)}
               className="w-full"
             >
@@ -51,7 +51,7 @@ const Benefits = ({ benefits, accents, images }) => {
               <motion.span variants={fadeUp} className="text-xs font-bold text-[#2563EB] uppercase tracking-widest font-body block mb-2">
                 What You Get
               </motion.span>
-              <motion.h2 variants={fadeUp} className="font-body text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mb-8 lg:mb-12 max-w-xl">
+              <motion.h2 variants={fadeUp} className="font-body text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mb-6 sm:mb-8 max-w-xl">
                 Benefits built for people doing serious work.
               </motion.h2>
 
@@ -92,16 +92,17 @@ const Benefits = ({ benefits, accents, images }) => {
           <motion.div
             initial={{ opacity: 0, scale: 1.04 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-100px' }}
+            viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 h-64 sm:h-80 lg:h-full w-full order-1 lg:order-2"
+            className="lg:col-span-5 w-full order-1 lg:order-2 flex"
           >
             <DuotoneTile
               src={images.benefits}
               alt="Team member at their workstation showcasing corporate environment"
               accentHex="#0F9D8C"
               position="center 25%"
-              className="w-full h-full rounded-2xl shadow-md image-frame-shadow"
+              overlay={false}
+              className="w-full h-full min-h-[300px] sm:min-h-[360px] rounded-2xl shadow-md image-frame-shadow"
             />
           </motion.div>
 

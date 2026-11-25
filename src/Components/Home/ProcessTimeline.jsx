@@ -6,12 +6,12 @@ import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 /* ---------------------------------------------------------------------- */
 
 const STEPS = [
-  { num: '01', title: 'Discover', icon: 'discover', desc: 'Understanding your business architecture, baseline metrics, and core growth challenges.' },
-  { num: '02', title: 'Design',   icon: 'design',   desc: 'Engineering high-fidelity user journeys and robust, scalable system architecture blueprints.' },
-  { num: '03', title: 'Develop',  icon: 'develop',  desc: 'Translating strategy into production-grade solutions using clean, optimized codebases.' },
-  { num: '04', title: 'Test',     icon: 'test',     desc: 'Executing rigorous automated and manual QA to validate performance, security, and quality.' },
-  { num: '05', title: 'Deploy',   icon: 'deploy',   desc: 'Orchestrating seamless continuous delivery pipelines with zero operational disruption.' },
-  { num: '06', title: 'Support',  icon: 'building', desc: 'Providing proactive monitoring, iterative enhancements, and 24/7 post-launch architecture health.' },
+  { num: '01', title: 'Discover', icon: 'discover', desc: 'Understanding your business goals, target audience, and key operational requirements.' },
+  { num: '02', title: 'Design',   icon: 'design',   desc: 'Creating intuitive user interfaces and a scalable technical blueprint before writing code.' },
+  { num: '03', title: 'Develop',  icon: 'develop',  desc: 'Building your application with clean, secure, and modern code that scales easily.' },
+  { num: '04', title: 'Test',     icon: 'test',     desc: 'Conducting thorough automated and manual testing for speed, security, and bug-free performance.' },
+  { num: '05', title: 'Deploy',   icon: 'deploy',   desc: 'Launching your software smoothly to production with zero downtime or business disruption.' },
+  { num: '06', title: 'Support',  icon: 'building', desc: 'Providing continuous monitoring, timely updates, and 24/7 technical support post-launch.' },
 ];
 
 /* ---------------------------------------------------------------------- */
@@ -48,7 +48,7 @@ const ProcessTimeline = () => {
             Our Development Process
           </h2>
           <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            A linear operational model designed to minimize friction and turn complex technical complexity into predictable, high-value outcomes.
+            A clear, step-by-step process designed to turn your ideas into reliable, high-performing software on schedule.
           </p>
         </div>
 

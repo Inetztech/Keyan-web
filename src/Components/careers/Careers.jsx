@@ -47,9 +47,9 @@ const IMAGES = {
 /* ---------------------------------------------------------------------- */
 
 const CULTURE_VALUES = [
-  { title: 'Ownership Over Oversight', desc: 'You scope the problem, make the call, and stand behind the result — no layer of management translating intent for you.', Icon: Compass },
-  { title: 'Craftsmanship at Every Layer', desc: 'Clean migrations, readable diffs, honest code review. It\u2019s how systems stay maintainable three years in.', Icon: Wrench },
-  { title: 'Growth Through Real Scope', desc: 'Junior engineers here work on production infrastructure from week one, with real review — not a sandbox.', Icon: TrendingUp },
+  { title: 'Ownership & Trust', desc: 'You take ownership of challenges, make smart decisions, and see results with full trust and support from leadership.', Icon: Compass },
+  { title: 'Excellence in Code', desc: 'Well-tested code, thoughtful reviews, and clean architecture so our software stays fast and reliable for years.', Icon: Wrench },
+  { title: 'Accelerated Growth', desc: 'Junior engineers work directly on live production systems from week one with hands-on mentoring from senior staff.', Icon: TrendingUp },
 ];
 
 const OPEN_ROLES = [
@@ -60,12 +60,12 @@ const OPEN_ROLES = [
 ];
 
 const BENEFITS = [
-  { title: 'Health Coverage', desc: 'Comprehensive medical coverage for you and your dependents.', Icon: HeartPulse },
-  { title: 'Remote-First', desc: 'Work from anywhere with reasonable overlap for your team.', Icon: Globe2 },
-  { title: 'Learning Budget', desc: 'Annual budget for courses, books, and conferences.', Icon: GraduationCap },
-  { title: 'Equity Participation', desc: 'Meaningful ownership stake as the company grows.', Icon: PiggyBank },
-  { title: 'Flexible Time Off', desc: 'No fixed PTO ledger \u2014 take the time you need to do good work.', Icon: Palmtree },
-  { title: 'Real Scope, Fast', desc: 'Production ownership from day one, not a ramp-up sandbox.', Icon: Briefcase },
+  { title: 'Health Coverage', desc: 'Comprehensive medical insurance for you and your dependents.', Icon: HeartPulse },
+  { title: 'Remote-Friendly', desc: 'Work from anywhere with flexible hours and team overlap.', Icon: Globe2 },
+  { title: 'Learning Budget', desc: 'Annual allowance for technical courses, books, and certifications.', Icon: GraduationCap },
+  { title: 'Equity & Growth', desc: 'Meaningful ownership incentives and bonuses as the company grows.', Icon: PiggyBank },
+  { title: 'Flexible Time Off', desc: 'Flexible paid time off — take the time you need to recharge and do your best work.', Icon: Palmtree },
+  { title: 'Real Project Experience', desc: 'Direct involvement in live client systems and core products from day one.', Icon: Briefcase },
 ];
 
 const MotionLink = motion(Link);
@@ -157,18 +157,44 @@ const Careers = () => {
       />
 
       {/* ===================== HERO ===================== */}
-      <section ref={heroRef} className="relative h-screen min-h-[640px] overflow-hidden flex items-end">
-        <motion.div className="absolute inset-0" style={{ scale: heroImgScale, y: heroImgY }}>
-          <img src={IMAGES.hero} alt="Engineers at Keyan working together" className="w-full h-full object-cover bg-top" />
-        </motion.div>
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/60 to-[#0F172A]/20"
-          style={{ opacity: heroOverlayOpacity }}
-        />
+      <section ref={heroRef} className="relative min-h-[85vh] lg:min-h-screen overflow-hidden flex items-center bg-[#070e24] text-white pt-24 sm:pt-28 pb-16 sm:pb-20">
+        
+        {/* Ambient background matching Home and Industries pages */}
+        <div className="absolute inset-0 pointer-events-none select-none">
+          {/* Subtle low-opacity background image with smooth dark overlay */}
+          <motion.div className="absolute inset-0" style={{ scale: heroImgScale, y: heroImgY }}>
+            <img
+              src={IMAGES.hero}
+              alt=""
+              aria-hidden="true"
+              className="w-full h-full object-cover opacity-10 bg-top"
+            />
+          </motion.div>
+
+          {/* Deep dark gradient overlay so text has 100% maximum contrast */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#030a1c] via-[#070e24] to-[#0d1f45]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/85 to-transparent" />
+
+          {/* Ambient luminous glow orbs */}
+          <div className="absolute -top-32 -left-32 w-96 h-96 bg-blue-600/20 rounded-full blur-[130px]" />
+          <div className="absolute top-1/3 right-0 w-[30rem] h-[30rem] bg-indigo-500/15 rounded-full blur-[140px]" />
+          <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-[120px]" />
+
+          {/* Precision tech grid & radial dot matrix matching Home / Industries */}
+          <div
+            className="absolute inset-0 opacity-[0.04]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+            }}
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.06)_1px,transparent_0)] bg-[length:32px_32px] opacity-40" />
+        </div>
 
         <motion.div
           style={{ opacity: heroContentOpacity }}
-          className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24"
+          className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
         >
           <motion.div initial="hidden" animate="show" variants={stagger(0.15)} className="max-w-3xl space-y-6 text-white">
             <motion.div
@@ -176,17 +202,19 @@ const Careers = () => {
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 text-xs font-semibold uppercase tracking-wider text-white bg-white/10 backdrop-blur-sm"
             >
               <motion.span animate={{ rotate: [0, 15, -10, 0] }} transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1 }}>
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
               </motion.span>
               <span>CAREERS AT KEYAN</span>
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="font-body text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
+            <motion.h1 variants={fadeUp} className="font-body text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
               Build with engineers who{' '}
-              <span className="font-serif-editorial font-normal text-[#C4B8F0]">actually own what they ship.</span>
+              <span className="font-serif-editorial font-normal text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-indigo-300">
+                actually own what they ship.
+              </span>
             </motion.h1>
 
-            <motion.p variants={fadeUp} className="text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
+            <motion.p variants={fadeUp} className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl font-normal">
               A small, senior-heavy team working on real production infrastructure. No bureaucracy, no busywork — just systems that matter.
             </motion.p>
 
@@ -195,9 +223,9 @@ const Careers = () => {
                 href="#open-roles"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="group inline-flex items-center gap-2.5 font-body font-semibold text-sm bg-white text-[#0F172A] px-7 py-3.5 rounded-lg shadow-lg transition-colors hover:bg-[#F1F5F9]"
+                className="group inline-flex items-center gap-2.5 font-body font-semibold text-sm bg-white !text-[#0F172A] px-7 py-3.5 rounded-xl shadow-lg transition-all hover:bg-blue-50 !no-underline"
               >
-                View Open Roles
+                <span>View Open Roles</span>
                 <motion.span className="inline-flex" animate={{ x: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
                   <ArrowRight className="w-4 h-4" />
                 </motion.span>
@@ -206,16 +234,16 @@ const Careers = () => {
                 href="#culture"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center font-body font-semibold text-sm border border-white/30 text-white px-7 py-3.5 rounded-lg backdrop-blur-sm transition-colors hover:bg-white/10"
+                className="inline-flex items-center font-body font-semibold text-sm border border-white/30 !text-white px-7 py-3.5 rounded-xl backdrop-blur-sm transition-all hover:bg-white/10 !no-underline"
               >
-                Our Culture
+                <span>Our Culture</span>
               </motion.a>
             </motion.div>
 
             <motion.div variants={fadeUp} className="grid grid-cols-3 gap-6 pt-6 max-w-md text-white">
-              <StatCounter value={4} suffix="" label="Open Roles" />
-              <StatCounter value={100} suffix="%" label="Remote-Friendly" />
-              <StatCounter value={2} suffix="wk" label="Avg. Time to Offer" />
+              <StatCounter value={4} suffix="" label="Open Roles" accentClass="text-blue-400" />
+              <StatCounter value={100} suffix="%" label="Remote-Friendly" accentClass="text-sky-300" />
+              <StatCounter value={2} suffix="wk" label="Avg. Time to Offer" accentClass="text-indigo-300" />
             </motion.div>
           </motion.div>
         </motion.div>
@@ -339,10 +367,6 @@ const Careers = () => {
             </motion.div>
           ))}
         </motion.div>
-
-        <p className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 text-white/40 text-[11px] mt-6">
-          Placeholder photography (Lorem Picsum) — swap each `IMAGES.gallery` entry for real team photos when available.
-        </p>
       </section>
 
       {/* ===================== OPEN ROLES ===================== */}
@@ -352,7 +376,7 @@ const Careers = () => {
       <Benefits benefits={BENEFITS} accents={ACCENTS} images={IMAGES}/>
 
       {/* ===================== CLOSING CTA ===================== */}
-      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden">
+      <section className="relative py-28 sm:py-36 flex flex-col justify-center items-center overflow-hidden">
         <div className="absolute inset-0">
           <img src={IMAGES.closing} alt="Keyan office" className="w-full h-full object-cover" style={{ objectPosition: 'center 15%' }} />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/75 to-[#0F172A]/40" />
@@ -388,17 +412,7 @@ const Careers = () => {
           </motion.div>
         </div>
 
-        <footer className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-white/70">
-          <div className="flex items-center gap-2">
-            <span className="font-bold tracking-wider text-white font-body">KEYAN</span>
-            <span className="text-white/30">|</span>
-            <span>© 2026 Enterprise Architecture. All rights reserved.</span>
-          </div>
-          <div className="flex items-center gap-6">
-            <Link to="/privacy" className="hover:text-white transition-colors">Privacy Framework</Link>
-            <Link to="/terms" className="hover:text-white transition-colors">Operational Terms</Link>
-          </div>
-        </footer>
+        
       </section>
     </div>
   );

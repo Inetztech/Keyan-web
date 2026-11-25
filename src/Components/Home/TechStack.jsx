@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import awsIcon from '../../aessts/tech/aws.svg';
+import powerBiIcon from '../../aessts/tech/powerbi.svg';
 
 // Devicon (jsDelivr) is used for accurate, official multi-color logos.
-// Power BI isn't in Devicon, so it falls back to Simple Icons' CDN.
+// Local vector SVGs are used for AWS and Power BI for 100% offline & fast reliability.
 const stack = [
   { label: 'React', bg: '#E6FAFE', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
   { label: 'Angular', bg: '#FDE8EA', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg' },
@@ -9,12 +11,12 @@ const stack = [
   { label: 'Java', bg: '#FFF3E0', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
   { label: '.NET', bg: '#EFE9FC', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg' },
   { label: 'Python', bg: '#E8F0F8', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-  { label: 'AWS', bg: '#FFF4E3', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg' },
+  { label: 'AWS', bg: '#FFF4E3', src: awsIcon },
   { label: 'Azure', bg: '#E5F2FC', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg' },
   { label: 'Docker', bg: '#E6F2FD', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
   { label: 'Kubernetes', bg: '#E9EEFC', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-original.svg' },
   { label: 'Flutter', bg: '#E3F0F8', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
-  { label: 'Power BI', bg: '#FEF8E3', src: 'https://cdn.simpleicons.org/powerbi/F2C811' },
+  { label: 'Power BI', bg: '#FEF8E3', src: powerBiIcon },
 ];
 
 const TechCard = ({ tech, index }) => {

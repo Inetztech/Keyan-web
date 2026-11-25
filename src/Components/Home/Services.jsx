@@ -1,16 +1,23 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Monitor, Globe, Smartphone, Cpu, BarChart3,
   Network, Cloud, Users, Palette, Settings,
   Wrench, Lightbulb, ArrowUpRight
 } from 'lucide-react';
 
-import img1 from "../../aessts/services/img1.png"
-import img2 from "../../aessts/services/img2.png"
-import img3 from "../../aessts/services/img3.png"
-import img4 from "../../aessts/services/img4.png"
-import img5 from "../../aessts/services/img5.png"
-import img6 from "../../aessts/services/img6.png"
+import img1 from "../../aessts/services/img1.png";
+import img2 from "../../aessts/services/img2.png";
+import img3 from "../../aessts/services/img3.png";
+import img4 from "../../aessts/services/img4.png";
+import img5 from "../../aessts/services/img5.png";
+import img6 from "../../aessts/services/img6.png";
+import img7 from "../../aessts/services/img7.png";
+import img8 from "../../aessts/services/img8.png";
+import img9 from "../../aessts/services/img9.png";
+import img10 from "../../aessts/services/img10.png";
+import img11 from "../../aessts/services/img11.png";
+import img12 from "../../aessts/services/img12.png";
 
 const services = [
   {
@@ -67,7 +74,7 @@ const services = [
     fullTitle: 'Cloud & AWS Solutions',
     description: 'Cloud architecture, migration, and infrastructure management built for scale.',
     tag: 'Systems',
-    seed: 'keyan-cloud-aws',
+    seed: img7,
   },
   {
     icon: Users,
@@ -75,7 +82,7 @@ const services = [
     fullTitle: 'HRMS & Workforce',
     description: 'Tools to manage hiring, payroll, and people operations.',
     tag: 'Systems',
-    seed: 'keyan-hrms-workforce',
+    seed: img8,
   },
   {
     icon: Palette,
@@ -83,7 +90,7 @@ const services = [
     fullTitle: 'UI/UX Design',
     description: 'Interfaces designed for clarity, usability, and growth.',
     tag: 'Support',
-    seed: 'keyan-uiux-design',
+    seed: img9,
   },
   {
     icon: Settings,
@@ -91,7 +98,7 @@ const services = [
     fullTitle: 'Product Engineering',
     description: 'End-to-end product development from concept to launch.',
     tag: 'Build',
-    seed: 'keyan-product-eng',
+    seed: img10,
   },
   {
     icon: Wrench,
@@ -99,7 +106,7 @@ const services = [
     fullTitle: 'App Maintenance',
     description: 'Ongoing support, updates, and performance improvements.',
     tag: 'Support',
-    seed: 'keyan-app-maintenance',
+    seed: img11,
   },
   {
     icon: Lightbulb,
@@ -107,17 +114,18 @@ const services = [
     fullTitle: 'IT Consulting',
     description: 'Strategic guidance on technology decisions that matter.',
     tag: 'Support',
-    seed: 'keyan-it-consulting',
+    seed: img12,
   },
 ];
 
 const Services = () => {
+  const navigate = useNavigate();
   const [active, setActive] = useState(0);
   const current = services[active];
   const Icon = current.icon;
 
   return (
-    <section className="relative bg-white overflow-hidden py-10 lg:py- lg:max-h-[820px] lg:flex lg:items-center">
+    <section className="relative bg-white overflow-hidden py-16 lg:py-20 lg:max-h-[840px] lg:flex lg:items-center">
       {/* Decorative background layer, echoing the hero */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/3 -left-24 w-96 h-96 bg-blue-500/[0.06] rounded-full blur-[120px]" />
@@ -184,9 +192,12 @@ const Services = () => {
           <div className="lg:col-span-7" data-aos="fade-left">
             <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-100 h-full min-h-[280px]">
               <img
-                key={current.seed}
+                key={current.title}
                 src={current.seed}
                 alt={current.fullTitle}
+                onError={(e) => {
+                  e.currentTarget.src = img1;
+                }}
                 className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030a1c]/85 via-[#030a1c]/25 to-transparent" />
@@ -205,7 +216,10 @@ const Services = () => {
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg">
                   {current.description}
                 </p>
-                <button className="group mt-3.5 inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition-colors duration-200 shadow-lg shadow-blue-500/20">
+                <button
+                  onClick={() => navigate('/contact')}
+                  className="group mt-3.5 inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition-colors duration-200 shadow-lg shadow-blue-500/20"
+                >
                   Get in Touch
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>

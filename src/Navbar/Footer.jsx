@@ -39,10 +39,9 @@ const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Services', to: '/expertise' },
-  { label: 'Industries' },
-  { label: 'Products' },
-  { label: 'Careers' },
-  { label: 'Blog' },
+  { label: 'Industries', to: '/industries' },
+  { label: 'Products', to: '/products' },
+  { label: 'Careers', to: '/careers' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -58,10 +57,30 @@ const serviceLinks = [
 ];
 
 const socials = [
-  { icon: LinkedinIcon, hover: 'hover:text-white hover:bg-blue-600 hover:border-blue-600' },
-  { icon: FacebookIcon, hover: 'hover:text-white hover:bg-blue-700 hover:border-blue-700' },
-  { icon: InstagramIcon, hover: 'hover:text-white hover:bg-pink-600 hover:border-pink-600' },
-  { icon: TwitterIcon, hover: 'hover:text-white hover:bg-slate-800 hover:border-slate-800' },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/keyan-software-solutions/',
+    icon: LinkedinIcon,
+    hover: 'hover:text-white hover:bg-blue-600 hover:border-blue-600',
+  },
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/keyansoftware',
+    icon: FacebookIcon,
+    hover: 'hover:text-white hover:bg-blue-700 hover:border-blue-700',
+  },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/keyansoftware',
+    icon: InstagramIcon,
+    hover: 'hover:text-white hover:bg-pink-600 hover:border-pink-600',
+  },
+  {
+    name: 'Twitter',
+    href: 'https://twitter.com/keyansoftware',
+    icon: TwitterIcon,
+    hover: 'hover:text-white hover:bg-slate-800 hover:border-slate-800',
+  },
 ];
 
 const Footer = () => {
@@ -70,6 +89,22 @@ const Footer = () => {
 
   // Helper function to check active path securely
   const isActive = (path) => path && path !== '#' && location.pathname === path;
+
+  const handleDiscussProjectClick = (e) => {
+    if (location.pathname === '/contact') {
+      e.preventDefault();
+      const formElement = document.getElementById('contact-form');
+      if (formElement) {
+        formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const nameInput = document.getElementById('name');
+        if (nameInput) {
+          setTimeout(() => nameInput.focus(), 300);
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
 
   return (
     <footer className="relative bg-[#020714] text-slate-400 font-sans text-xs sm:text-sm pt-24 sm:pt-32 border-t border-slate-900/60">
@@ -108,8 +143,9 @@ const Footer = () => {
 
             <div className="flex-shrink-0 flex">
               <Link
-                to="/contact"
-                className="group inline-flex items-center gap-3 bg-white !text-[#020714] !no-underline font-bold text-sm px-6 py-3.5 rounded-xl hover:bg-slate-50 transition-all shadow-md active:scale-98"
+                to="/contact#contact-form"
+                onClick={handleDiscussProjectClick}
+                className="group inline-flex items-center gap-3 bg-white !text-[#020714] !no-underline font-bold text-sm px-6 py-3.5 rounded-xl hover:bg-slate-50 transition-all shadow-md active:scale-98 cursor-pointer"
               >
                 Let's Discuss Your Project
                 <span className="w-6 h-6 rounded-lg bg-[#020714] text-white flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
@@ -145,19 +181,23 @@ const Footer = () => {
           {/* Core Brand Statement Frame */}
           <div className="sm:col-span-2 md:col-span-4 space-y-4">
             <div className="flex items-center gap-2 text-white font-black text-xl tracking-wider select-none">
-              <span className="text-blue-500 tracking-tighter">K</span> KEYAN
+              <span className="text-blue-500 tracking-tighter"></span> KEYAN SOFTWARE SOLUTIONS
             </div>
             <p className="text-[13px] leading-relaxed text-slate-400 max-w-sm">
               Engineering intelligent, scalable software architectures for global businesses that refuse to stand still.
             </p>
             <div className="flex gap-2.5 pt-1">
-              {socials.map(({ icon: Icon, hover }, i) => (
-                <span
-                  key={i}
-                  className={`w-9 h-9 rounded-xl border border-slate-800 bg-slate-900/20 flex items-center justify-center text-slate-400 cursor-pointer transition-all duration-300 ${hover}`}
+              {socials.map(({ name, href, icon: Icon, hover }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  className={`w-9 h-9 rounded-xl border border-slate-800 bg-slate-900/20 flex items-center justify-center text-slate-400 transition-all duration-300 ${hover} !no-underline`}
                 >
                   <Icon className="w-4 h-4" />
-                </span>
+                </a>
               ))}
             </div>
           </div>
@@ -191,7 +231,12 @@ const Footer = () => {
             <ul className="space-y-3 text-[13px] font-medium text-slate-400 p-0 m-0 list-none">
               {serviceLinks.map((label) => (
                 <li key={label} className="transition-transform duration-200 hover:translate-x-0.5">
-                  <span className="hover:text-white cursor-pointer transition-colors block">{label}</span>
+                  <Link
+                    to="/expertise"
+                    className="!text-slate-400 hover:!text-white transition-colors block !no-underline"
+                  >
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -201,25 +246,46 @@ const Footer = () => {
           <div className="sm:col-span-2 md:col-span-4 space-y-4">
             <h5 className="text-slate-100 font-bold text-xs tracking-wider uppercase">Get in Touch</h5>
             <ul className="space-y-4 text-[13px] text-slate-400 font-medium p-0 m-0 list-none">
-              <li className="flex items-center gap-3 group cursor-pointer">
-                <span className="w-8 h-8 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 flex items-center justify-center flex-shrink-0 transition-colors group-hover:bg-blue-600/10 group-hover:text-blue-400">
-                  <Phone className="w-3.5 h-3.5" strokeWidth={2} />
-                </span>
-                <span className="group-hover:text-slate-200 transition-colors">+91 88785 43210</span>
+              <li>
+                <a
+                  href="tel:+919600046460"
+                  className="flex items-center gap-3 group cursor-pointer !no-underline text-inherit"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 flex items-center justify-center flex-shrink-0 transition-colors group-hover:bg-blue-600/10 group-hover:text-blue-400">
+                    <Phone className="w-3.5 h-3.5" strokeWidth={2} />
+                  </span>
+                  <span className="text-slate-400 group-hover:text-slate-200 transition-colors font-medium">
+                    +91 96000 46460
+                  </span>
+                </a>
               </li>
-              <li className="flex items-center gap-3 group cursor-pointer">
-                <span className="w-8 h-8 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 flex items-center justify-center flex-shrink-0 transition-colors group-hover:bg-blue-600/10 group-hover:text-blue-400">
-                  <Mail className="w-3.5 h-3.5" strokeWidth={2.5} />
-                </span>
-                <span className="group-hover:text-slate-200 transition-colors">info@keyansoft.com</span>
+              <li>
+                <a
+                  href="mailto:info@keyansoftware.com?subject=Project%20Inquiry%20-%20Keyan%20Software"
+                  className="flex items-center gap-3 group cursor-pointer !no-underline text-inherit"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 flex items-center justify-center flex-shrink-0 transition-colors group-hover:bg-blue-600/10 group-hover:text-blue-400">
+                    <Mail className="w-3.5 h-3.5" strokeWidth={2.5} />
+                  </span>
+                  <span className="text-slate-400 group-hover:text-slate-200 transition-colors font-medium">
+                    info@keyansoftware.com
+                  </span>
+                </a>
               </li>
-              <li className="flex items-start gap-3 leading-relaxed">
-                <span className="w-8 h-8 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <MapPin className="w-3.5 h-3.5" strokeWidth={2} />
-                </span>
-                <span className="text-xs sm:text-[13px] text-slate-400">
-                  3rd floor, KP Towers, No.159, Arcot road, <br /> Opp to Nexus Vijaya Mall, <br />Vadapalani, Chennai, India
-                </span>
+              <li>
+                <a
+                  href="https://maps.google.com/?q=KP+Towers+No.159+Arcot+Road+Vadapalani+Chennai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 group leading-relaxed !no-underline text-inherit cursor-pointer"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors group-hover:bg-blue-600/10 group-hover:text-blue-400">
+                    <MapPin className="w-3.5 h-3.5" strokeWidth={2} />
+                  </span>
+                  <span className="text-xs sm:text-[13px] text-slate-400 group-hover:text-slate-200 transition-colors">
+                    3rd floor, KP Towers, No.159, Arcot road, <br /> Opp to Nexus Vijaya Mall, <br />Vadapalani, Chennai, India
+                  </span>
+                </a>
               </li>
             </ul>
           </div>

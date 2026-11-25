@@ -17,7 +17,8 @@ const pillars = [
   {
     icon: Gem,
     title: 'Our Values',
-    content : ['Customer First , Innovation ', 'Excellence , Integrity ', 'Collaboration ', 'Continuous Learning'],
+    content:
+      'Customer-first mindset, continuous innovation, engineering excellence, integrity, and open collaboration in everything we build.',
   },
   {
     icon: Layers,
@@ -52,18 +53,10 @@ const CompanyPillars = () => {
                   {pillar.title}
                 </h3>
 
-                {/* Descriptive paragraph or structural list */}
-                {pillar.content ? (
-                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">
-                    {pillar.content}
-                  </p>
-                ) : (
-                  <ul className="space-y-1 text-slate-400 text-xs sm:text-sm font-light">
-                    {pillar.list.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                )}
+                {/* Descriptive paragraph */}
+                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">
+                  {pillar.content}
+                </p>
               </div>
             );
           })}

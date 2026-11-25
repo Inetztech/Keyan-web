@@ -2,8 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   GraduationCap, Building2, Mic, ArrowRight, ChevronRight,
   Users, KeyRound, Headphones, TrendingUp, ShieldCheck,
-  BedDouble, Wallet, Wrench, FileAudio, BarChart3, Sparkles, Briefcase, ExternalLink
+  BedDouble, Wallet, Wrench, FileAudio, BarChart3, Sparkles, Briefcase, ExternalLink,
+  BookOpen, Award, Mail, Copy, Check, MessageSquare
 } from 'lucide-react';
+
+import inetzImg from '../aessts/products/inetz.png';
+import hostelImg from '../aessts/products/hostel.png';
 
 /* ---------------- helpers ---------------- */
 
@@ -55,25 +59,37 @@ const PRODUCTS = [
     theme: 'light',
     reverse: false,
     icon: GraduationCap,
-    domain: 'internshiptraininginchennai.com',
-    liveUrl: 'https://www.internshiptraininginchennai.com/',
-    eyebrow: 'Internship platform',
-    name: 'INetz',
-    tagline: 'Where students find real internships, and companies find them faster.',
+    domain: 'inetztech.com',
+    liveUrl: 'https://inetztech.com/',
+    eyebrow: 'Courses • Internships • Job Placement',
+    name: 'iNetz Technologies',
+    tagline: 'Stop Learning Only in Theory. Start Building Real Projects & Get Hired.',
     description:
-      "INetz connects students to verified internships and gives employers one pipeline to run the entire process, from the first post to the signed offer. No spreadsheets, no cold applications lost in an inbox.",
+      'iNetz Technologies is a dedicated career acceleration platform focused on practical tech education: industry-led technical courses, hands-on corporate internships, and guaranteed job placement support. We help students and fresh graduates bridge the gap between classroom theory and high-growth IT careers.',
     features: [
-      { icon: Briefcase, title: 'Verified listings', text: "Every internship is checked before it goes live, so students aren't chasing dead links or fake postings." },
-      { icon: Users, title: 'One shared pipeline', text: 'Employers move applicants through review, interview, and offer without switching tools.' },
-      { icon: TrendingUp, title: 'Smart shortlisting', text: 'Resumes are automatically ranked against role requirements, so reviewers start with the strongest fits.' },
+      {
+        icon: BookOpen,
+        title: 'Industry-Led Courses',
+        text: 'Project-driven training in Full-Stack Web Development, Python, AI & ML, Cloud Computing, and Software Engineering. Students code daily and build real-world applications instead of just memorizing theory.',
+      },
+      {
+        icon: Briefcase,
+        title: 'Hands-On Internships',
+        text: 'Real-time corporate internships with daily coding tasks, industrial mentorship, and live production exposure to build confidence, practical skills, and a strong project portfolio.',
+      },
+      {
+        icon: Award,
+        title: '100% Job Placement Assistance',
+        text: 'End-to-end career guidance including professional resume building, technical mock interviews, soft skills training, and direct placement drives across our network of IT partner companies.',
+      },
     ],
     stats: [
-      { value: 12000, suffix: '+', label: 'Internships posted' },
-      { value: 340, suffix: '+', label: 'Partner companies' },
-      { value: 92, suffix: '%', label: 'Roles filled within 30 days' },
+      { value: 10, suffix: '+', label: 'Tech Courses' },
+      { value: 10000, suffix: '+', label: 'Internships Completed' },
+      { value: 95, suffix: '%', label: 'Placement Success Rate' },
     ],
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'INetz Internship Platform',
+    image: inetzImg,
+    imageAlt: 'iNetz Technologies - Courses, Internships and Job Placement Platform',
   },
   {
     id: 'hms',
@@ -98,8 +114,8 @@ const PRODUCTS = [
       { value: 65000, suffix: '+', label: 'Beds managed' },
       { value: 40, suffix: '%', label: 'Less time on manual admin' },
     ],
-    image: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Hostel Management System',
+    image: hostelImg,
+    imageAlt: 'Hostel Management System Dashboard',
   },
   {
     id: 'ai-voice-interview',
@@ -120,7 +136,7 @@ const PRODUCTS = [
       { icon: BarChart3, title: 'Structured scoring', text: 'Responses are scored against the criteria you set, giving every candidate a consistent, defensible evaluation.' },
     ],
     stats: [
-      { value: 50000, suffix: '+', label: 'Interviews conducted' },
+      { value: 500, suffix: '+', label: 'Interviews conducted' },
       { value: 70, suffix: '%', label: 'Faster time-to-shortlist' },
       { value: 4.8, suffix: '/5', label: 'Candidate experience rating' },
     ],
@@ -129,62 +145,70 @@ const PRODUCTS = [
   },
 ];
 
-/* ---------------- LIVE IFRAME BROWSER FRAME ---------------- */
+/* ---------------- LIVE IFRAME / SCREENSHOT BROWSER FRAME ---------------- */
 
 function BrowserFrame({ domain, image, liveUrl, alt, dark }) {
   return (
-    <div className={`rounded-xl overflow-hidden shadow-lg border transition-all duration-300 ${
-      dark ? 'border-blue-800/80 bg-blue-900/40' : 'border-slate-200/90 bg-white shadow-slate-200/60'
+    <div className={`rounded-2xl overflow-hidden shadow-xl border transition-all duration-300 ${
+      dark ? 'border-blue-800/80 bg-blue-900/40 shadow-blue-950/40' : 'border-slate-200/90 bg-white shadow-slate-200/80'
     }`}>
       {/* Top Browser URL Bar */}
-      <div className={`flex items-center justify-between px-3 py-1.5 border-b flex-none ${
-        dark ? 'bg-blue-900/90 border-blue-800' : 'bg-slate-100/90 border-slate-200'
+      <div className={`flex items-center justify-between px-3.5 py-2 border-b flex-none gap-2 ${
+        dark ? 'bg-blue-900/90 border-blue-800' : 'bg-slate-50/90 border-slate-200/80'
       }`}>
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span className="w-2 h-2 rounded-full bg-red-400/90 flex-none" />
-          <span className="w-2 h-2 rounded-full bg-amber-400/90 flex-none" />
-          <span className="w-2 h-2 rounded-full bg-green-400/90 flex-none" />
-          <div className={`ml-2 rounded px-2.5 py-0.5 text-[11px] truncate font-mono ${
-            dark ? 'bg-blue-950/80 text-blue-300' : 'bg-white text-slate-500 border border-slate-200'
-          }`}>
-            {domain}
-          </div>
+        <div className="flex items-center gap-1.5 flex-none">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
         </div>
 
-        {liveUrl && (
+        <div className={`flex-1 max-w-[200px] sm:max-w-xs mx-auto rounded-lg px-3 py-1 text-[11px] sm:text-xs text-center truncate font-mono select-all ${
+          dark ? 'bg-blue-950/80 text-blue-300 border border-blue-800/60' : 'bg-white text-slate-600 border border-slate-200/90 shadow-xs'
+        }`}>
+          {domain}
+        </div>
+
+        {liveUrl ? (
           <a
             href={liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded transition-all no-underline ${
+            className={`flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-all no-underline flex-none ${
               dark
-                ? 'bg-blue-800 text-blue-200 hover:bg-blue-700'
-                : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                ? 'bg-blue-800 text-blue-200 hover:bg-blue-700 border border-blue-700'
+                : 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-200'
             }`}
           >
-            <span>Open Site</span>
-            <ExternalLink className="w-2.5 h-2.5" />
+            <span>Visit Site</span>
+            <ExternalLink className="w-3 h-3 text-blue-600" />
           </a>
+        ) : (
+          <div className="w-16" />
         )}
       </div>
 
-      {/* Embedded Live Website / Fallback Image */}
-      <div className="relative aspect-[16/10] max-h-[260px] sm:max-h-[300px] lg:max-h-[320px] w-full overflow-hidden bg-white">
-        {liveUrl ? (
-          <iframe
-            src={liveUrl}
-            title={alt}
-            className="w-full h-full border-0"
-            loading="lazy"
-            sandbox="allow-scripts allow-same-origin"
-          />
-        ) : (
+      {/* Embedded High-Resolution Website Mockup */}
+      <div className="relative w-full overflow-hidden bg-white group">
+        <a
+          href={liveUrl || '#'}
+          target={liveUrl ? '_blank' : '_self'}
+          rel={liveUrl ? 'noopener noreferrer' : ''}
+          className="block w-full relative cursor-pointer"
+        >
           <img
             src={image}
             alt={alt}
-            className="w-full h-full object-cover"
+            className="w-full h-auto object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
           />
-        )}
+          {liveUrl && (
+            <div className="absolute inset-0 bg-blue-950/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+              <span className="bg-white/95 text-slate-900 text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5 border border-slate-200">
+                <span>Open {domain}</span>
+                <ExternalLink className="w-3.5 h-3.5 text-blue-600" />
+              </span>
+            </div>
+          )}
+        </a>
       </div>
     </div>
   );
@@ -216,19 +240,19 @@ function Hero() {
             </div>
 
             <h1 className={`fade-up delay-1 ${inView ? 'in' : ''} mt-4 text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight`}>
-              Three products.<br className="hidden sm:block" /> Three real systems in production.
+              Proven Products & Platforms.<br className="hidden sm:block" /> Real Systems Powering Production.
             </h1>
 
             <p className={`fade-up delay-2 ${inView ? 'in' : ''} mt-3.5 text-xs sm:text-sm text-blue-200/90 max-w-lg leading-relaxed`}>
-              INetz gets students into internships. The Hostel Management System runs the building they live in. AI Voice Interview gets them hired. We build all three.
+              Alongside custom engineering for our enterprise clients, we develop and scale proprietary software platforms—showcasing live systems across career acceleration, facility management, and AI-driven hiring.
             </p>
 
             <div className={`fade-up delay-3 ${inView ? 'in' : ''} mt-6 flex flex-wrap items-center gap-3`}>
-              <a href="#inetz" className="group inline-flex items-center gap-2 bg-white text-blue-950 font-semibold text-xs px-5 py-2.5 rounded-xl hover:bg-blue-50 transition-all shadow-md no-underline">
+              <a href="#inetz" className="group inline-flex items-center gap-2 bg-white !text-blue-950 hover:bg-blue-50 font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md !no-underline">
                 <span>Explore products</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </a>
-              <a href="#contact" className="inline-flex items-center gap-2 border border-blue-700/80 text-blue-100 font-semibold text-xs px-5 py-2.5 rounded-xl hover:bg-blue-900/60 transition-all no-underline">
+              <a href="#contact" className="inline-flex items-center gap-2 border border-blue-700/80 !text-white hover:!text-white hover:bg-blue-900/60 font-semibold text-xs px-5 py-2.5 rounded-xl transition-all !no-underline">
                 <span>Talk to us</span>
               </a>
             </div>
@@ -368,16 +392,30 @@ function ProductSection({ product }) {
               ))}
             </div>
 
-            <div className="pt-4">
-              <a
-                href="#contact"
-                className={`group inline-flex items-center gap-1.5 font-semibold text-xs px-4 py-2 rounded-lg transition-all shadow-sm no-underline ${
-                  dark ? 'bg-white text-blue-950 hover:bg-blue-50' : 'bg-blue-600 text-white hover:bg-blue-700'
-                }`}
-              >
-                <span>See {product.name} in action</span>
-                <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
+            <div className="pt-4 flex flex-wrap gap-2.5">
+              {product.liveUrl ? (
+                <a
+                  href={product.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group inline-flex items-center gap-1.5 font-semibold text-xs px-4 py-2 rounded-lg transition-all shadow-sm !no-underline ${
+                    dark ? 'bg-white !text-blue-950 hover:bg-blue-50' : 'bg-blue-600 !text-white hover:bg-blue-700'
+                  }`}
+                >
+                  <span>Explore {product.name}</span>
+                  <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </a>
+              ) : (
+                <a
+                  href="#contact"
+                  className={`group inline-flex items-center gap-1.5 font-semibold text-xs px-4 py-2 rounded-lg transition-all shadow-sm !no-underline ${
+                    dark ? 'bg-white !text-blue-950 hover:bg-blue-50' : 'bg-blue-600 !text-white hover:bg-blue-700'
+                  }`}
+                >
+                  <span>See {product.name} in action</span>
+                  <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -414,9 +452,33 @@ function TrustBand() {
 
 function CTA() {
   const [ref, inView] = useInView(0.2);
+  const [copied, setCopied] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
+
+  const email = 'info@keyansoftware.com';
+  const subject = 'New Project Inquiry - Keyan Software';
+  const body = 'Hi Keyan Team,\n\nI would like to discuss a software project with you:\n\n';
+
+  const mailtoUri = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const gmailUri = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  const handleEmailClick = (e) => {
+    // Attempt standard mailto protocol
+    window.location.href = mailtoUri;
+    // Also toggle the options dropdown for users without a desktop email client configured
+    setShowMenu((prev) => !prev);
+  };
+
+  const copyToClipboard = (e) => {
+    e.stopPropagation();
+    navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+
   return (
-    <section id="contact" ref={ref} className="relative bg-blue-950 py-12 sm:py-14 overflow-hidden z-10 text-center">
-      <div className="absolute inset-0 pointer-events-none">
+    <section id="contact" ref={ref} className="relative bg-blue-950 py-12 sm:py-14 overflow-visible z-20 text-center">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=2000&q=80"
           alt=""
@@ -432,12 +494,96 @@ function CTA() {
           We take on a small number of builds at a time. Tell us what you're trying to run, and we'll tell you honestly if we're a fit.
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-          <a href="mailto:hello@anvil.dev" className="inline-flex items-center gap-1.5 bg-white text-blue-950 font-semibold text-xs px-5 py-2.5 rounded-lg hover:bg-blue-50 transition-all shadow-md no-underline">
-            <span>hello@anvil.dev</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          {/* Email button container with popover */}
+          <div className="relative inline-block text-left">
+            <a
+              href={mailtoUri}
+              onClick={handleEmailClick}
+              className="inline-flex items-center gap-2 bg-white !text-blue-950 hover:bg-blue-50 font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md !no-underline cursor-pointer group border border-transparent hover:border-blue-200"
+            >
+              <Mail className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <span className="!text-blue-950 !no-underline font-semibold">{email}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-blue-950 transition-transform group-hover:translate-x-0.5" />
+            </a>
+
+            {showMenu && (
+              <>
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setShowMenu(false)}
+                />
+                <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-3 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-50 text-slate-800 text-left">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1.5 border-b border-slate-100 flex items-center justify-between">
+                    <span>Send Message To</span>
+                    <span className="text-[9px] text-blue-600 font-normal">info@keyansoftware.com</span>
+                  </div>
+
+                  <div className="space-y-1 pt-1">
+                    <a
+                      href={gmailUri}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setShowMenu(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-colors !no-underline"
+                    >
+                      <span className="w-6 h-6 rounded-lg bg-red-50 text-red-600 flex items-center justify-center font-bold text-[11px] shrink-0">
+                        M
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="truncate">Open in Gmail (Web)</p>
+                      </div>
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                    </a>
+
+                    <a
+                      href={mailtoUri}
+                      onClick={() => setShowMenu(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-colors !no-underline"
+                    >
+                      <span className="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                        <Mail className="w-3.5 h-3.5" />
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="truncate">Default Mail App (Outlook)</p>
+                      </div>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={copyToClipboard}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer text-left"
+                    >
+                      <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                        {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="truncate">{copied ? 'Copied to Clipboard!' : 'Copy Email Address'}</p>
+                      </div>
+                    </button>
+
+                    <a
+                      href="/contact"
+                      onClick={() => setShowMenu(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-colors !no-underline border-t border-slate-100 mt-1 pt-2"
+                    >
+                      <span className="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <MessageSquare className="w-3.5 h-3.5" />
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="truncate">Website Contact Form</p>
+                      </div>
+                      <ArrowRight className="w-3 h-3 text-slate-400" />
+                    </a>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+
+          <a href="tel:+919600046460" className="inline-flex items-center gap-1.5 text-blue-300 hover:text-white text-xs font-medium transition-colors !no-underline">
+            <span>or call +91 96000 46460</span>
           </a>
-          <span className="text-blue-300 text-xs font-medium">or call +1 (415) 555-0134</span>
         </div>
       </div>
     </section>

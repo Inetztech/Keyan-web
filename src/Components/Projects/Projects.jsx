@@ -7,7 +7,7 @@ import 'aos/dist/aos.css';
 import P1 from '../../aessts/Photos/A16.jpg'; // CRM Engine
 import P2 from '../../aessts/Photos/A12.png'; // Hostel Hub
 import P3 from '../../aessts/Photos/A8.jpg';  // Project Leads System
-import P4 from '../../aessts/Photos/A8.jpg';  // INetz Platform
+import P4 from '../../aessts/products/inetz.png';  // INetz Platform
 import P5 from '../../aessts/Photos/A5.jpg';  // AI Voice Core
 
 const Projects = () => {
@@ -59,18 +59,18 @@ const Projects = () => {
             <div className="lg:col-span-7 space-y-6 text-left" data-aos="fade-right">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white shadow-sm border border-slate-200/80 transition-transform hover:scale-105 duration-300">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span className="text-[10px] font-black uppercase tracking-widest text-slate-600">System Deployment Registry</span>
+                <span className="text-[10px] font-black uppercase tracking-widest text-slate-600">Featured Software & Systems</span>
               </div>
               
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 leading-[0.95]">
-                Architecting <br />
+                Proven Software <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-emerald-600 to-teal-600">
-                  Production Engines
+                  in Production
                 </span>
               </h1>
               
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl font-normal">
-                Engineering high-availability cloud platforms built around rigid enterprise operational logic, robust framework stacks, and custom AWS deployment profiles.
+                Explore the custom web platforms, automated management systems, and cloud software we have built and deployed for real business operations.
               </p>
 
               <div className="flex items-center gap-6 pt-6 border-t border-slate-200 max-w-sm">
@@ -138,10 +138,10 @@ const Projects = () => {
                 <span className="text-[10px] font-bold uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-100 px-3 py-1 rounded-md">Enterprise Layer</span>
               </div>
               <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight group-hover:text-emerald-600 transition-colors duration-300">
-                Distributed CRM Workflow & Pipeline Engine
+                Enterprise Sales CRM & Pipeline Platform
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                An enterprise-grade workflow orchestration platform engineered to unify fragmented sales pipelines and record customer progression. Handles low-latency state synchronization seamlessly across business divisions.
+                A custom CRM platform designed to organize sales leads, track team follow-ups, and automate customer pipelines across different branches in real time.
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {["React", "Java", "Spring Boot", "AWS", "PostgreSQL"].map((tag) => (
@@ -177,10 +177,10 @@ const Projects = () => {
                 <span className="text-[10px] font-bold uppercase tracking-widest bg-blue-50 border border-blue-100 text-blue-700 px-3 py-1 rounded-md">Automation & FinTech</span>
               </div>
               <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight group-hover:text-blue-600 transition-colors duration-300">
-                Smart Hostel Resource & Ledger Orchestrator
+                Smart Hostel & Property Management Platform
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                A high-concurrency logistic registry built to process instant campus allocation modifications, maintain multi-tenant billing frameworks, and secure operational cloud microservices.
+                A complete facility operations platform that automates room allocation, student check-ins, recurring fee payments, and maintenance requests across multi-branch hostels.
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {["React", "Java", "Spring Boot", "AWS", "Hibernate"].map((tag) => (
@@ -221,10 +221,10 @@ const Projects = () => {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-5 space-y-4">
               <h4 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight group-hover:text-violet-600 transition-colors duration-300">
-                Project Leads Resource Management System
+                Project Leads & Team Resource Platform
               </h4>
               <p className="text-sm text-slate-600 leading-relaxed">
-                A multi-tenant internal orchestration pipeline built to measure cross-functional delivery vectors, track task lifecycles, and generate structural metrics safely across active developer pods.
+                An internal project management system that helps software teams track sprint milestones, assign developer tasks, and monitor project delivery timelines effortlessly.
               </p>
               <div className="flex flex-wrap gap-1.5 pt-2">
                 {["React.js", "Node.js", "Express", "Prisma ORM", "PostgreSQL"].map((tag) => (
@@ -259,10 +259,10 @@ const Projects = () => {
                 <span className="text-[10px] font-bold uppercase tracking-widest bg-amber-50 border border-amber-100 text-amber-800 px-3 py-1 rounded-md">Cloud Web Platform</span>
               </div>
               <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight group-hover:text-amber-600 transition-colors duration-300">
-                INetz Academic Enrollment & Internship Portal
+                iNetz Learning & Student Internship Portal
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                An image-centric dynamic interface built to trace roadmap progress. Integrates custom content syllabus delivery paths and clean programmatic cloud asset storage clusters.
+                A comprehensive ed-tech platform featuring student course enrollments, practical project assignments, live progress tracking, and corporate placement drives.
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {["React.js", "Node.js", "MongoDB", "AWS", "Mongoose"].map((tag) => (
@@ -297,10 +297,10 @@ const Projects = () => {
                 <span className="text-[10px] font-bold uppercase tracking-widest bg-cyan-50 border border-cyan-100 text-cyan-700 px-3 py-1 rounded-md">Neural Core Tier</span>
               </div>
               <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight group-hover:text-cyan-600 transition-colors duration-300">
-                Predictive AI Voice Interface & Database Bridge
+                AI Voice Interview & Screening Platform
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                A real-time linguistic proxy designed to isolate audio processing commands and feed safe structural mutations directly to running cloud database layers.
+                An intelligent voice-driven screening assistant that conducts automated candidate interviews, analyzes spoken answers in real time, and logs structured scores.
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {["Python", "FastAPI Core", "Whisper Core", "NLP Tensors", "AWS S3"].map((tag) => (
@@ -311,7 +311,7 @@ const Projects = () => {
               </div>
               <div className="pt-4 border-t border-slate-100">
                 <a href="#" className="text-[11px] font-bold tracking-wider uppercase inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-700 transition-all">
-                  <i className="fa-solid fa-terminal text-xs"></i> View Sandbox Core Metrics
+                  <i className="fa-solid fa-chart-line text-xs"></i> View Live Demo Metrics
                 </a>
               </div>
             </div>
@@ -340,17 +340,17 @@ const Projects = () => {
       <section className="relative z-40 bg-white py-24 text-center border-t border-slate-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
-            Initiate System Discovery
+            Ready to Build Your Next Project?
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed max-w-xl mx-auto font-medium">
-            Bring your technical infrastructure and application requirements forward. Let's arrange design sprints and deploy highly reliable architectural nodes.
+            Tell us about your software ideas and business goals. Our engineering team is ready to plan, design, and build the right solution for you.
           </p>
           <div className="pt-4">
             <Link 
               to="/contact" 
               className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold tracking-wider uppercase text-white bg-slate-900 hover:bg-emerald-600 transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-slate-900/10"
             >
-              Start Discovery Phase <i className="fa-solid fa-arrow-right text-xs ml-2.5"></i>
+              Discuss Your Project <i className="fa-solid fa-arrow-right text-xs ml-2.5"></i>
             </Link>
           </div>
         </div>
@@ -361,7 +361,7 @@ const Projects = () => {
           ========================================================================= */}
       <footer className="py-8 bg-white border-t border-slate-200 text-center relative z-40">
         <span className="text-[10px] font-bold text-slate-400 tracking-widest uppercase block">
-          &copy; 2026 Keyan. All Architecture Integrity Certified.
+          &copy; 2026 Keyan. All Rights Reserved.
         </span>
       </footer>
 

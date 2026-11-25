@@ -1,4 +1,5 @@
 import React from 'react';
+import { Quote } from 'lucide-react';
 
 const WhoWeAre = ({ imageAsset }) => {
   return (
@@ -12,8 +13,8 @@ const WhoWeAre = ({ imageAsset }) => {
               WHO WE ARE
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0c1a30] leading-tight">
-              Building Technology That <br />
-              Powers Business <span className="text-blue-600">Growth</span>
+              Technology That Solves Today. Engineering That 
+               <span className="text-blue-600"> Shapes Tomorrow.</span>
             </h2>
             <div className="space-y-4 text-slate-500 text-sm sm:text-base leading-relaxed max-w-xl">
               <p>
@@ -58,7 +59,7 @@ const WhoWeAre = ({ imageAsset }) => {
               
               {/* Floating Quote Overlapping Card from image_47ba00.png and image_47ba1d.jpg */}
               <div className="absolute -bottom-6 -right-4 bg-[#091530] text-white p-6 rounded-2xl shadow-2xl max-w-xs border border-slate-800">
-                <i className="fas fa-quote-left text-blue-500 text-2xl mb-2 block"></i>
+                <Quote className="text-blue-500 w-6 h-6 mb-2 block" />
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
                   We don't just write code, we build solutions that create real business value.
                 </p>

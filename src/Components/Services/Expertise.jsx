@@ -20,7 +20,7 @@ import {
 
 // Importing your image files
 import E1 from "../../aessts/Photos/A16.jpg";
-import E2 from "../../aessts/Photos/A17.jpg";
+import E2 from "../../aessts/services/unified_architecture.jpg";
 
 const SERVICES = [
   {
@@ -28,13 +28,13 @@ const SERVICES = [
     icon: Code2,
     title: "Custom Web Applications",
     tagline:
-      "High-performance React & Next.js architectures built for massive scale.",
+      "Fast, modern web applications built using React and Next.js.",
     description:
-      "We engineer tailored full-stack web applications featuring fast page load speeds, high concurrency support, and seamless API integrations.",
+      "We build custom web applications designed to load quickly, handle heavy daily traffic effortlessly, and connect smoothly with your existing business tools.",
     capabilities: [
-      "Single Page Apps (SPA) & Server-Side Rendering (SSR)",
-      "API Gateway & Microservices Architecture",
-      "Progressive Web Apps (PWA) & Custom Portals",
+      "Modern React & Next.js Web Platforms",
+      "Fast, Secure API & Database Connections",
+      "Interactive Portals & Business Dashboards",
     ],
     image:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80",
@@ -44,13 +44,13 @@ const SERVICES = [
     id: "mobile-apps",
     icon: Smartphone,
     title: "Mobile App Engineering",
-    tagline: "Native and cross-platform mobile apps for iOS and Android.",
+    tagline: "Smooth mobile apps for both iPhone (iOS) and Android.",
     description:
-      "Deliver fluid mobile experiences with offline sync, biometric security, low-latency API connections, and intuitive UI components.",
+      "Deliver fluid mobile experiences with offline support, biometric security (Face ID & Fingerprint), fast loading, and instant push notifications.",
     capabilities: [
-      "Cross-Platform Development (React Native / Flutter)",
-      "Native iOS & Android Performance Optimization",
-      "Biometric Security & Real-Time Push Notifications",
+      "Cross-Platform Apps (React Native / Flutter)",
+      "High-Speed Native iOS & Android Performance",
+      "Biometric Login & Instant Push Notifications",
     ],
     image:
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80",
@@ -60,13 +60,13 @@ const SERVICES = [
     id: "enterprise-crm",
     icon: Database,
     title: "Enterprise CRM Platforms",
-    tagline: "Centralized customer pipelines fitted to your precise workflow.",
+    tagline: "A custom sales and customer management system tailored to your team.",
     description:
-      "Eliminate per-user license fees. We build bespoke CRM tools to track leads, automate sales routing, and sync communication in real time.",
+      "Stop paying expensive monthly user license fees. We build bespoke CRM tools to track leads, automate follow-ups, and keep your entire team in sync.",
     capabilities: [
-      "Custom Sales Lead & Pipeline Automation",
-      "ERP & Payment Gateway Integrations",
-      "Role-Based Access Control (RBAC) & Logging",
+      "Automated Lead Tracking & Sales Pipelines",
+      "Payment Gateway & Invoice Integrations",
+      "Role-Based Team Access & Audit History",
     ],
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
@@ -77,13 +77,13 @@ const SERVICES = [
     icon: Cloud,
     title: "Cloud Systems & DevOps",
     tagline:
-      "Resilient AWS deployments, Docker containers, and CI/CD automation.",
+      "Secure cloud hosting, automated setups, and 99.9% uptime on AWS.",
     description:
-      "Deploy and scale on secure cloud infrastructure. We automate build pipelines, containerize backend microservices, and ensure 99.99% uptime.",
+      "Run your software on secure, high-speed cloud infrastructure. We set up automated deployments and proactive monitoring so your system stays fast and always online.",
     capabilities: [
-      "AWS Cloud Migration & Cost Optimization",
-      "Docker Containerization & Kubernetes Clusters",
-      "Automated Zero-Downtime CI/CD Pipelines",
+      "AWS Cloud Setup & Cost Optimization",
+      "Docker Containers & Server Auto-Scaling",
+      "Automated Testing & Zero-Downtime Updates",
     ],
     image:
       "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80",
@@ -93,13 +93,13 @@ const SERVICES = [
     id: "data-analytics",
     icon: BarChart3,
     title: "Data Analytics & Intelligence",
-    tagline: "Transform raw data into executive, real-time visual dashboards.",
+    tagline: "Turn your business numbers into clean, real-time visual dashboards.",
     description:
-      "Aggregate fragmented data streams into live visual dashboards, automated telemetry logs, and predictive business intelligence reports.",
+      "Bring your sales, operations, and customer data into clear, interactive dashboards so you can spot trends and make smart business decisions quickly.",
     capabilities: [
-      "Real-Time Executive BI Dashboards",
-      "Automated ETL & Data Streaming Pipelines",
-      "Custom Metric Modeling & Automated Reporting",
+      "Real-Time Executive Visual Dashboards",
+      "Automated Data Sync Across Departments",
+      "Custom Key Performance Metrics & Reports",
     ],
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
@@ -111,28 +111,28 @@ const PROCESS_STEPS = [
   {
     num: "01",
     title: "Discovery & Architecture",
-    desc: "We analyze your technical needs, map data flows, and design a scalable blueprint before writing line one.",
+    desc: "We analyze your business requirements, map how data should flow, and design a clear technical plan before writing code.",
     image:
       "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80",
   },
   {
     num: "02",
     title: "Agile Development",
-    desc: "Iterative sprint cycles with transparent progress demos, staging environments, and rapid code reviews.",
+    desc: "Short development cycles with clear progress updates, live demo previews, and fast feedback loops.",
     image:
       "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
   },
   {
     num: "03",
     title: "Quality & Security Audit",
-    desc: "Rigorous automated testing, end-to-end payload validation, and vulnerability scanning prior to release.",
+    desc: "Thorough automated testing, data security checks, and performance reviews before launch.",
     image:
       "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
   },
   {
     num: "04",
     title: "Deployment & Scaling",
-    desc: "Production release accompanied by automated monitoring, telemetry tracking, and continuous SLA support.",
+    desc: "Smooth production launch with 24/7 uptime monitoring, error alerts, and ongoing support.",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
   },
@@ -169,16 +169,15 @@ const Expertise = () => {
 
               {/* Paragraph with Subtler Bolding */}
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
-                We engineer mission-critical digital systems—from{" "}
+                We build dependable digital systems—from{" "}
                 <span className="text-slate-900 font-semibold border-b-2 border-blue-500/40">
                   full-stack web platforms
                 </span>{" "}
-                and native mobile apps to bespoke enterprise CRMs, cloud DevOps,
+                and native mobile apps to custom enterprise CRMs, secure cloud setups,
                 and{" "}
                 <span className="text-slate-900 font-semibold border-b-2 border-blue-500/40">
-                  real-time data analytics
-                </span>{" "}
-                engines.
+                  real-time reporting dashboards
+                </span>.
               </p>
 
               {/* CTA Button */}
@@ -187,7 +186,7 @@ const Expertise = () => {
                   to="/contact"
                   className="inline-flex items-center gap-2 bg-[#0b1329] hover:bg-blue-600 text-white font-semibold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all duration-200 shadow-md hover:shadow-blue-500/20 no-underline group"
                 >
-                  <span>Discuss Your Build</span>
+                  <span>Discuss Your Project</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -235,7 +234,7 @@ const Expertise = () => {
                   alt="Unified Architecture Framework"
                   className="w-full h-full object-cover aspect-[16/10] group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1329] via-[#0b1329]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1329]/80 via-transparent to-transparent pointer-events-none" />
               </div>
             </div>
 
@@ -249,19 +248,19 @@ const Expertise = () => {
               </div>
 
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                Eliminate Data Silos with{" "}
+                Connect Disconnected Systems with{" "}
                 <span className="text-blue-400">Centralized Logic</span>
               </h2>
 
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                Modern enterprises cannot afford fragmented data trapped in
-                standalone spreadsheets, legacy CRMs, and disconnected mobile
-                applications. We design central{" "}
+                Businesses work faster when everyone has the right information.
+                Instead of letting your team's data get trapped across separate spreadsheets,
+                old tools, and disconnected apps, we build central{" "}
                 <span className="text-blue-400 font-semibold">
-                  REST & GraphQL API engines
+                  API connections & unified databases
                 </span>{" "}
-                that bridge mobile devices, warehousing, and executive
-                dashboards in real time.
+                that link your mobile apps, daily operations, and management
+                dashboards together in real time.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -274,7 +273,7 @@ const Expertise = () => {
                       <span className="text-blue-400">Bank-Grade</span> Security
                     </div>
                     <div className="text-[10px] text-slate-400">
-                      AES-256 payload encryption
+                      Enterprise-grade data encryption
                     </div>
                   </div>
                 </div>
@@ -285,10 +284,10 @@ const Expertise = () => {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-white">
-                      <span className="text-blue-400">Sub-Second</span> Sync
+                      <span className="text-blue-400">Instant</span> Sync
                     </div>
                     <div className="text-[10px] text-slate-400">
-                      Instant webhook triggers
+                      Real-time updates across apps
                     </div>
                   </div>
                 </div>
@@ -464,27 +463,22 @@ const Expertise = () => {
         >
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight">
             Ready to Build Your{" "}
-            <span className="text-blue-600">System Architecture</span>?
+            <span className="text-blue-600">Custom Software</span>?
           </h2>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto mb-8 font-normal">
-            Get in touch with our solutions engineering team to review system
-            requirements, receive a technical estimate, or view live product
-            demos.
+            Get in touch with our engineering team to review your requirements, receive an estimate, or view live demos.
           </p>
           <Link
             to="/contact"
             className="inline-flex items-center gap-2 bg-[#0b1329] hover:bg-blue-600 text-white font-semibold text-xs tracking-wider uppercase px-8 py-3.5 rounded-xl transition-all shadow-md no-underline"
           >
-            <span>Schedule Technical Walkthrough</span>
+            <span>Schedule a Free Consultation</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
 
-      {/* FOOTER [DARK THEME] */}
-      <footer className="border-t border-slate-800 bg-[#0b1329] py-8 text-center text-slate-500 text-xs">
-        <p>&copy; 2026 Keyan. All rights reserved.</p>
-      </footer>
+      
     </div>
   );
 };

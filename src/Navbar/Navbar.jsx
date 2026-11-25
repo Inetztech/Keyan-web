@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { name: 'Industries', path: '/industries' },
   { name: 'Products', path: '/products' },
   { name: 'Careers', path: '/careers' },
-  { name: 'Blog', path: '/blog' },
+  // { name: 'Blog', path: '/blog' },
 ];
 
 const Navbar = () => {

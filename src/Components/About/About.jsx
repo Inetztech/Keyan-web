@@ -19,7 +19,7 @@ const CAPABILITIES = [
   {
     ref: '01',
     title: 'Distributed Cloud Systems',
-    body: 'Engineering highly available, horizontally auto-scaling backend platforms on secure cloud topologies. We optimize latency profiles and design message streams using enterprise best practices to handle intensive transaction rates safely.',
+    body: 'We engineer fast, secure cloud backends that automatically scale as your traffic grows. Built using industry best practices to handle thousands of simultaneous user transactions reliably.',
     Icon: Cloud,
     tag: 'AWS / GCP',
     illustration: 'cloud',
@@ -27,7 +27,7 @@ const CAPABILITIES = [
   {
     ref: '02',
     title: 'Applied Intelligent Workflows',
-    body: 'Implementing analytics telemetry and operational data automation. We instrument clean data capture architectures and connect them to predictive pipelines, eliminating operational friction points through empirical code execution.',
+    body: 'We turn everyday business data into actionable reports and smart automations. We build clean data pipelines that remove manual repetitive work and give leadership clear operational visibility.',
     Icon: BrainCircuit,
     tag: 'Data Integration',
     illustration: 'intelligence',
@@ -35,7 +35,7 @@ const CAPABILITIES = [
   {
     ref: '03',
     title: 'Clean Interface Systems',
-    body: "Aligning front-end delivery with performance engineering constraints. We construct fast, accessible, modular components using frameworks like Next.js and React so your system's user experience matches the robustness of your underlying databases.",
+    body: "We craft fast, intuitive interfaces using modern React and Next.js. Every screen is optimized to load quickly, feel responsive, and work seamlessly on phones, tablets, and desktops.",
     Icon: Users2,
     tag: 'Next.js / React',
     illustration: 'interface',
@@ -44,18 +44,18 @@ const CAPABILITIES = [
 
 const FRAMEWORK_PILLARS = [
   {
-    title: 'Technical Credibility First',
-    desc: 'Every single project plan is directly authored, reviewed, and overseen by practicing software engineers and systems architects—never filtered through disconnected management layers.',
+    title: 'Experienced Engineers First',
+    desc: 'Every project is directly planned, reviewed, and built by experienced software engineers—so you communicate directly with the people building your product.',
     Icon: BadgeCheck,
   },
   {
-    title: 'Evidence-Driven Optimization',
-    desc: "We don't guess why database performance stalls or why infrastructure costs balloon. We monitor, log, and instrument metrics down to the query level to optimize software using deterministic logs.",
+    title: 'Real Data Over Guesswork',
+    desc: "We don't guess why an app feels slow or why cloud bills increase. We monitor real performance data down to every database query to keep your system fast and cost-effective.",
     Icon: LineChart,
   },
   {
-    title: 'Durable Engineering',
-    desc: 'We build clean, highly documented codebases explicitly designed to remain scalable, maintainable, and easy to transition to your internal technology teams when ready.',
+    title: 'Software Built to Last',
+    desc: 'We write clean, well-documented code that is easy to maintain, scale, and hand over to your internal team whenever you are ready.',
     Icon: Layers,
   },
 ];
@@ -468,7 +468,7 @@ const About = () => {
               variants={fadeUp}
               className="text-base sm:text-lg text-[#475569] font-normal leading-relaxed max-w-2xl"
             >
-              Keyan acts as an absolute extension of your engineering capacity. We design, build, and optimize high-throughput custom platforms, resilient cloud architectures, and machine-learning workflows that remain stable under real enterprise production pressure.
+              Keyan acts as a dedicated extension of your technology team. We design, build, and maintain custom web platforms, reliable cloud infrastructure, and intelligent software systems that stay fast and stable under heavy daily use.
             </motion.p>
 
             <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4 pt-2">
@@ -478,7 +478,7 @@ const About = () => {
                 whileTap={{ scale: 0.97 }}
                 className="group inline-flex items-center gap-2.5 font-body font-semibold text-sm bg-[#2563EB] text-white px-7 py-3.5 rounded-lg transition-colors shadow-md hover:bg-[#1D4ED8]"
               >
-                Consult With a Systems Architect
+                Get a Free Consultation
                 <motion.span
                   className="inline-flex"
                   animate={{ x: [0, 4, 0] }}
@@ -493,7 +493,7 @@ const About = () => {
                 whileTap={{ scale: 0.97 }}
                 className="inline-flex items-center font-body font-semibold text-sm border border-[#CBD5E1] text-[#475569] px-7 py-3.5 rounded-lg transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A]"
               >
-                Review Capabilities Matrix
+                Explore What We Build
               </motion.a>
             </motion.div>
           </motion.div>
@@ -534,8 +534,8 @@ const About = () => {
                 <Command className="w-6 h-6 text-[#0F9D8C]" />
               </motion.div>
               <div>
-                <h4 className="font-body font-bold text-xs sm:text-sm tracking-tight leading-tight">Determinism Over Guesswork.</h4>
-                <p className="text-[10px] sm:text-[11px] text-[#475569] mt-1">Operational Metrics.</p>
+                <h4 className="font-body font-bold text-xs sm:text-sm tracking-tight leading-tight">Real Data Over Guesswork.</h4>
+                <p className="text-[10px] sm:text-[11px] text-[#475569] mt-1">Tested for Performance.</p>
               </div>
             </motion.div>
           </motion.div>
@@ -552,10 +552,10 @@ const About = () => {
               02 / Alignment Strategy
             </motion.span>
             <motion.h2 variants={fadeLeft} className="font-body text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-              Software engineered explicitly to protect high enterprise throughput.
+              Software built to handle heavy daily operations without slowing down.
             </motion.h2>
             <motion.p variants={fadeLeft} className="text-sm sm:text-base leading-relaxed text-[#475569]">
-              Every modern application layer requires continuous, predictable operability. We cross-engineer development parameters from day one against standard service level frameworks, verifying structural logic before deployment pipelines execute.
+              Your business applications need to be fast, reliable, and always online. We test and optimize every feature from day one so your software handles sudden traffic spikes, intensive daily tasks, and critical business operations smoothly.
             </motion.p>
             <motion.div variants={fadeLeft} className="pt-4 grid grid-cols-3 gap-4 border-t border-[#E2E8F0]">
               {STATS.map((s, i) => (
@@ -585,8 +585,8 @@ const About = () => {
               viewport={{ once: true, margin: '-100px' }}
               variants={fadeUp}
             >
-              <span className="text-xs font-bold text-[#475569] uppercase tracking-widest font-body">03 / Execution Values</span>
-              <h3 className="font-body text-2xl lg:text-xl font-extrabold text-[#0F172A]">Operational Framework Standards</h3>
+              <span className="text-xs font-bold text-[#475569] uppercase tracking-widest font-body">03 / Core Standards</span>
+              <h3 className="font-body text-2xl lg:text-xl font-extrabold text-[#0F172A]">Our Engineering Standards</h3>
             </motion.div>
             <motion.div
               className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
@@ -637,8 +637,8 @@ const About = () => {
             viewport={{ once: true, margin: '-100px' }}
             variants={fadeUp}
           >
-            <span className="text-xs font-bold text-[#2563EB] uppercase tracking-widest font-body">04 / Capability Verticals</span>
-            <h2 className="font-body text-3xl font-extrabold tracking-tight text-[#0F172A]">Core Architecture Competencies</h2>
+            <span className="text-xs font-bold text-[#2563EB] uppercase tracking-widest font-body">04 / Core Capabilities</span>
+            <h2 className="font-body text-3xl font-extrabold tracking-tight text-[#0F172A]">What We Build & Engineer</h2>
           </motion.div>
 
           <motion.div
@@ -710,13 +710,13 @@ const About = () => {
           variants={stagger(0.12)}
         >
           <motion.span variants={fadeUp} className="text-xs font-bold text-[#2563EB] uppercase tracking-widest font-body block">
-            05 / Engagement Portal
+            05 / Work With Us
           </motion.span>
           <motion.h2 variants={fadeUp} className="font-body text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-            Let's construct a stable platform together.
+            Let's build a reliable software foundation together.
           </motion.h2>
           <motion.p variants={fadeUp} className="text-sm sm:text-base text-[#475569] max-w-lg mx-auto leading-relaxed">
-            Share your technical limitations, architectural constraints, or upcoming software engineering milestones with us. Our senior engineering principles will review your baseline parameter goals objectively.
+            Share your project goals, technical questions, or business ideas with us. Our engineering leads will review your needs and give you an honest, clear plan with realistic estimates.
           </motion.p>
           <motion.div variants={fadeUp} className="pt-4">
             <MotionLink
@@ -725,23 +725,12 @@ const About = () => {
               whileTap={{ scale: 0.96 }}
               className="inline-flex items-center justify-center font-body font-semibold text-xs uppercase tracking-wider bg-[#0F172A] text-white px-8 py-3.5 rounded-lg shadow-md hover:bg-[#1E293B] transition-colors"
             >
-              Consult with an Architect
+              Get a Free Consultation
             </MotionLink>
           </motion.div>
         </motion.div>
 
-        {/* Footer */}
-        <footer className="relative z-10 w-full max-w-7xl mx-auto mt-20 lg:mt-24 pt-10 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-[#475569]">
-          <div className="flex items-center gap-2">
-            <span className="font-bold tracking-wider text-[#2563EB] font-body">KEYAN</span>
-            <span className="text-[#CBD5E1]">|</span>
-            <span>© 2026 Enterprise Architecture. All rights reserved.</span>
-          </div>
-          <div className="flex items-center gap-6 text-[#475569]">
-            <Link to="/privacy" className="hover:text-[#2563EB] transition-colors">Privacy Framework</Link>
-            <Link to="/terms" className="hover:text-[#2563EB] transition-colors">Operational Terms</Link>
-          </div>
-        </footer>
+        
       </section>
     </div>
   );

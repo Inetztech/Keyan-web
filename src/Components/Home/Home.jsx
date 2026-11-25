@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { Boxes, Handshake, ArrowRight, ShieldCheck } from 'lucide-react';
@@ -8,19 +9,21 @@ import H1 from '../../aessts/Photos/A9.png'; // Architectural background exterio
 import H2 from '../../aessts/Photos/A4.png'; // Team sitting together image
 import WhoWeAre from './WhoWeAre';
 import Services from './Services';
+import WhyChooseUs from './WhyChooseUs';
 import CompanyPillars from './CompanyPillars';
 import ProcessTimeline from './ProcessTimeline';
 import TechStack from './TechStack';
-import Footer from '../../Navbar/Footer';
 import ClientLogos from './ClientLogos';
 
 const Home = () => {
+  const navigate = useNavigate();
+
   useEffect(() => {
     AOS.init({ duration: 1000, once: true });
   }, []);
 
   return (
-    <div className="w-full bg-white antialiased mt-20 text-slate-900 font-sans">
+    <div className="w-full bg-white antialiased mt-3 text-slate-900 font-sans">
 
       {/* SECTION 1: DARK PREMIUM HERO SECTION */}
       <section className="relative bg-gradient-to-br from-[#030a1c] via-[#091530] to-[#0d1f45] text-white pt-28 pb-28 overflow-hidden">
@@ -46,24 +49,29 @@ const Home = () => {
             <div className="lg:col-span-6 space-y-7" data-aos="fade-right">
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
-                Keyan Software <br />
+                We Engineer <br />
                 <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
-                  Solutions
+                  What's Next.
                 </span>
               </h1>
 
               <p className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
-                We build intelligent, scalable and future-ready software solutions
-                that help businesses innovate, grow and succeed in the digital era.
+               Intelligent software. Real business impact. We design, build and evolve AI-powered applications, enterprise platforms and digital products—combining engineering discipline with startup agility.
               </p>
 
               {/* CTA row */}
               <div className="flex flex-wrap items-center gap-4 pt-1">
-                <button className="group inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors duration-200 shadow-lg shadow-blue-500/20">
+                <button
+                  onClick={() => navigate('/contact')}
+                  className="group inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors duration-200 shadow-lg shadow-blue-500/20"
+                >
                   Get in Touch
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
-                <button className="inline-flex items-center gap-2 border border-slate-700 hover:border-slate-500 text-slate-200 font-medium text-sm px-6 py-3 rounded-xl transition-colors duration-200">
+                <button
+                  onClick={() => navigate('/expertise')}
+                  className="inline-flex items-center gap-2 border border-slate-700 hover:border-slate-500 text-slate-200 font-medium text-sm px-6 py-3 rounded-xl transition-colors duration-200"
+                >
                   Our Services
                 </button>
               </div>
@@ -136,6 +144,9 @@ const Home = () => {
       {/* SECTION 3: WHAT WE DO SERVICES MATRIX */}
       <Services />
 
+      {/* SECTION 4: THE KEYAN ADVANTAGE (WHY CHOOSE US) */}
+      <WhyChooseUs />
+
       {/* SECTION 5: PROVEN DELIVERY CHANNELS TIMELINE */}
       <ProcessTimeline />
 
@@ -146,9 +157,7 @@ const Home = () => {
       {/* SECTION 7: GLOBAL ENTERPRISE LOGOS SLIDER STRIP */}
       <ClientLogos />
 
-      {/* SECTION 8: FULL SYSTEM SITEMAP CLOSURE FOOTER PANEL */}
-      <Footer />
-
+      
     </div>
   );
 };

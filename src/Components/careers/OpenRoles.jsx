@@ -145,14 +145,14 @@ const OpenRoles = ({ openRoles, accents, images }) => {
                         {/* Interactive Dynamic CTAs */}
                         <div className="flex flex-col justify-between flex-1 gap-6">
                           <p className="text-sm text-[#475569] leading-relaxed">
-                            Join our team as a {role.title} under the {role.dept} department. We're offering production scope execution, modern tooling stack alignment, and comprehensive framework integration out of our {role.location} placement.
+                            Join our team as a {role.title} in {role.dept}. Work on real-world software, use modern tools, and collaborate closely with experienced mentors ({role.location}).
                           </p>
                           
                           <Link
-                            to={`/careers/apply?role=${encodeURIComponent(role.title)}`}
+                            to={`/contact?subject=Job%20Application%20-%20${encodeURIComponent(role.title)}`}
                             className={`inline-flex items-center gap-2 font-body font-bold text-sm uppercase tracking-wider ${accent.tagText} hover:underline self-start`}
                           >
-                            Proceed to Application
+                            Apply for this position
                             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </Link>
                         </div>
