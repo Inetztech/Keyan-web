@@ -149,46 +149,58 @@ const Expertise = () => {
 
   return (
     <div className="bg-white text-slate-800 min-h-screen pt-20 font-sans selection:bg-blue-500/20 selection:text-blue-800 overflow-x-hidden">
-      {/* SECTION 1 [LIGHT THEME]: Hero Section */}
-      <section className="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-900 flex items-center border-b border-slate-200/80">
-        {/* Subtle Background Glow Effect */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* SECTION 1 [DARK PRODUCTS THEME]: Hero Section */}
+      <section className="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-r from-blue-950 via-blue-950/95 to-blue-900/90 text-white flex items-center border-b border-blue-900/50">
+        {/* Ambient Glow Effects matching Products Hero */}
+        <div className="absolute -top-20 -left-20 w-80 h-80 bg-blue-600/25 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-700/25 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[length:24px_24px] opacity-30 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Content Block */}
-            <div className="lg:col-span-7 space-y-6" data-aos="fade-right">
-              {/* Headline with Gradient Highlight */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            <div className="lg:col-span-7 space-y-5" data-aos="fade-right">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase text-blue-300 bg-blue-900/60 border border-blue-700/60 rounded-full px-3.5 py-1 shadow-sm">
+                <Layers className="w-3.5 h-3.5 text-blue-400" /> Services & Engineering
+              </span>
+
+              {/* Headline */}
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
                 Enterprise{" "}
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+                <span className="text-blue-300">
                   Business Solutions
                 </span>{" "}
                 & Engineering
               </h1>
 
-              {/* Paragraph with Subtler Bolding */}
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
+              {/* Paragraph */}
+              <p className="text-blue-200/90 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
                 We build dependable digital systems—from{" "}
-                <span className="text-slate-900 font-semibold border-b-2 border-blue-500/40">
+                <span className="text-white font-semibold border-b-2 border-blue-400/50">
                   full-stack web platforms
                 </span>{" "}
                 and native mobile apps to custom enterprise CRMs, secure cloud setups,
                 and{" "}
-                <span className="text-slate-900 font-semibold border-b-2 border-blue-500/40">
+                <span className="text-white font-semibold border-b-2 border-blue-400/50">
                   real-time reporting dashboards
                 </span>.
               </p>
 
-              {/* CTA Button */}
-              <div className="pt-2 flex flex-wrap gap-4">
+              {/* CTA Buttons */}
+              <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 bg-[#0b1329] hover:bg-blue-600 text-white font-semibold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all duration-200 shadow-md hover:shadow-blue-500/20 no-underline group"
+                  className="inline-flex items-center gap-2 bg-white hover:bg-blue-50 !text-blue-950 font-semibold text-xs px-5 py-2.5 rounded-xl transition-all duration-200 shadow-md !no-underline group"
                 >
                   <span>Discuss Your Project</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
+                <a
+                  href="#solutions"
+                  className="inline-flex items-center gap-2 border border-blue-700/80 !text-white hover:bg-blue-900/60 font-semibold text-xs px-5 py-2.5 rounded-xl transition-all !no-underline"
+                >
+                  <span>Explore Services</span>
+                </a>
               </div>
             </div>
 
@@ -196,16 +208,16 @@ const Expertise = () => {
             <div className="lg:col-span-5" data-aos="fade-left">
               <div className="relative">
                 {/* Subtle Ambient Glow */}
-                <div className="absolute -inset-1.5 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-3xl blur-xl opacity-20" />
+                <div className="absolute -inset-1.5 bg-gradient-to-tr from-blue-500 to-sky-400 rounded-3xl blur-xl opacity-25" />
 
-                <div className="relative rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xl bg-white">
+                <div className="relative rounded-2xl overflow-hidden border border-blue-800/80 shadow-2xl bg-blue-900/40">
                   <img
                     src={E1}
                     alt="Keyan Technology Architecture Overview"
                     className="w-full h-auto object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500"
                   />
                   {/* Dark Card Overlay for High Contrast Text */}
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent p-5">
+                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-blue-950 via-blue-950/85 to-transparent p-5">
                     <div className="text-xs font-bold text-white tracking-wide">
                       Marketplace System Unification
                     </div>
@@ -220,43 +232,41 @@ const Expertise = () => {
         </div>
       </section>
 
-      {/* SECTION 2 [DARK THEME]: Image-Based Operations & Systems Showcase */}
-      <section className="py-20 bg-[#0b1329] text-white border-b border-slate-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]" />
-
+      {/* SECTION 2 [LIGHT THEME]: Image-Based Operations & Systems Showcase */}
+      <section className="py-20 bg-white text-slate-900 border-b border-slate-100 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Image Block with Overlay Badges */}
+            {/* Image Block */}
             <div className="lg:col-span-6" data-aos="fade-right">
-              <div className="relative rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-900 group">
+              <div className="relative rounded-2xl overflow-hidden border border-slate-200/90 shadow-xl bg-slate-50 group">
                 <img
                   src={E2}
                   alt="Unified Architecture Framework"
                   className="w-full h-full object-cover aspect-[16/10] group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1329]/80 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/40 via-transparent to-transparent pointer-events-none" />
               </div>
             </div>
 
             {/* Content Column */}
             <div className="lg:col-span-6 space-y-5" data-aos="fade-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">
-                <Layers className="w-3.5 h-3.5 text-blue-400" />
-                <span className="text-blue-400 font-semibold tracking-wider uppercase text-[11px]">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100">
+                <Layers className="w-3.5 h-3.5 text-blue-600" />
+                <span className="text-blue-600 font-bold tracking-wider uppercase text-[11px]">
                   Unified Architecture
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
                 Connect Disconnected Systems with{" "}
-                <span className="text-blue-400">Centralized Logic</span>
+                <span className="text-blue-600">Centralized Logic</span>
               </h2>
 
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                 Businesses work faster when everyone has the right information.
                 Instead of letting your team's data get trapped across separate spreadsheets,
                 old tools, and disconnected apps, we build central{" "}
-                <span className="text-blue-400 font-semibold">
+                <span className="text-blue-600 font-semibold">
                   API connections & unified databases
                 </span>{" "}
                 that link your mobile apps, daily operations, and management
@@ -264,29 +274,29 @@ const Expertise = () => {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/20">
+                <div className="p-3.5 bg-blue-50/70 rounded-xl border border-blue-100 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-white text-blue-600 flex items-center justify-center shrink-0 border border-blue-100 shadow-xs">
                     <Lock className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white">
-                      <span className="text-blue-400">Bank-Grade</span> Security
+                    <div className="text-xs font-bold text-slate-900">
+                      <span className="text-blue-600">Bank-Grade</span> Security
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-slate-500">
                       Enterprise-grade data encryption
                     </div>
                   </div>
                 </div>
 
-                <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+                <div className="p-3.5 bg-blue-50/70 rounded-xl border border-blue-100 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-white text-blue-600 flex items-center justify-center shrink-0 border border-blue-100 shadow-xs">
                     <Zap className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white">
-                      <span className="text-blue-400">Instant</span> Sync
+                    <div className="text-xs font-bold text-slate-900">
+                      <span className="text-blue-600">Instant</span> Sync
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-slate-500">
                       Real-time updates across apps
                     </div>
                   </div>
@@ -297,27 +307,28 @@ const Expertise = () => {
         </div>
       </section>
 
-      {/* SECTION 3 [LIGHT THEME]: Image-Driven Services Showcase */}
-      <section className="py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* SECTION 3 [DARK PRODUCTS THEME]: Image-Driven Services Showcase */}
+      <section id="solutions" className="py-20 bg-blue-950 text-white border-b border-blue-900/60 relative overflow-hidden scroll-mt-20">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[length:24px_24px] opacity-40 pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div
             className="text-center max-w-3xl mx-auto mb-16"
             data-aos="fade-up"
           >
-            <span className="text-blue-600 font-bold text-xs uppercase tracking-widest">
+            <span className="text-blue-400 font-bold text-xs uppercase tracking-widest">
               Specialized Capabilities
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
               End-to-End{" "}
-              <span className="text-blue-600">Technology Solutions</span>
+              <span className="text-blue-300">Technology Solutions</span>
             </h2>
-            <p className="text-slate-600 text-xs sm:text-sm mt-2">
+            <p className="text-blue-200/80 text-xs sm:text-sm mt-2">
               Every solution is backed by high-availability architecture,
               intuitive design, and custom codebase ownership.
             </p>
           </div>
 
-          <div className="space-y-16">
+          <div className="space-y-12">
             {SERVICES.map((srv, idx) => {
               const Icon = srv.icon;
               const isEven = idx % 2 === 0;
@@ -326,23 +337,23 @@ const Expertise = () => {
                 <div
                   key={srv.id}
                   data-aos="fade-up"
-                  className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md transition-shadow p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                  className="bg-blue-900/40 rounded-3xl border border-blue-800/80 overflow-hidden shadow-2xl hover:border-blue-500/80 transition-all p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
                 >
                   {/* Image Block */}
                   <div
                     className={`lg:col-span-6 relative ${isEven ? "lg:order-1" : "lg:order-2"}`}
                   >
-                    <div className="rounded-2xl overflow-hidden border border-slate-200/80 shadow-md group relative aspect-[16/10]">
+                    <div className="rounded-2xl overflow-hidden border border-blue-800/80 shadow-md group relative aspect-[16/10] bg-blue-950">
                       <img
                         src={srv.image}
                         alt={srv.imageAlt}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-60" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-blue-950/70 via-transparent to-transparent opacity-60" />
 
-                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-200 flex items-center gap-2">
-                        <Icon className="w-4 h-4 text-blue-600" />
-                        <span className="text-xs font-bold text-slate-900">
+                      <div className="absolute top-4 left-4 bg-blue-950/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-blue-700/70 flex items-center gap-2">
+                        <Icon className="w-4 h-4 text-blue-300" />
+                        <span className="text-xs font-bold text-white">
                           {srv.title}
                         </span>
                       </div>
@@ -353,30 +364,30 @@ const Expertise = () => {
                   <div
                     className={`lg:col-span-6 space-y-4 ${isEven ? "lg:order-2" : "lg:order-1"}`}
                   >
-                    <div className="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-md">
+                    <div className="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-md border border-blue-500">
                       <Icon className="w-5 h-5" />
                     </div>
 
-                    <h3 className="text-2xl font-bold text-slate-900">
+                    <h3 className="text-2xl font-bold text-white">
                       {srv.title}
                     </h3>
-                    <p className="text-blue-600 font-medium text-xs sm:text-sm">
+                    <p className="text-blue-300 font-medium text-xs sm:text-sm">
                       {srv.tagline}
                     </p>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    <p className="text-blue-200/80 text-xs sm:text-sm leading-relaxed">
                       {srv.description}
                     </p>
 
-                    <div className="pt-2 space-y-2 border-t border-slate-200/80">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                    <div className="pt-2 space-y-2 border-t border-blue-800/70">
+                      <span className="text-[10px] font-bold text-blue-300 uppercase tracking-wider block mb-1">
                         Key Deliverables
                       </span>
                       {srv.capabilities.map((cap, cIdx) => (
                         <div
                           key={cIdx}
-                          className="flex items-start gap-2 text-xs text-slate-700"
+                          className="flex items-start gap-2 text-xs text-blue-100"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
                           <span>{cap}</span>
                         </div>
                       ))}
@@ -385,7 +396,7 @@ const Expertise = () => {
                     <div className="pt-3">
                       <Link
                         to="/contact"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 no-underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white !text-blue-950 hover:bg-blue-50 px-4 py-2 rounded-lg transition-all shadow-sm !no-underline"
                       >
                         <span>Start {srv.title} Build</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -399,21 +410,21 @@ const Expertise = () => {
         </div>
       </section>
 
-      {/* SECTION 4 [DARK THEME]: Execution Methodology */}
-      <section className="py-20 bg-[#0b1329] text-white border-b border-slate-800">
+      {/* SECTION 4 [LIGHT THEME]: Execution Methodology */}
+      <section className="py-20 bg-white text-slate-900 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             className="text-center max-w-3xl mx-auto mb-16"
             data-aos="fade-up"
           >
-            <span className="text-blue-400 font-semibold text-xs uppercase tracking-widest">
+            <span className="text-blue-600 font-bold text-xs uppercase tracking-widest">
               Execution Methodology
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
               How We Turn Requirements into{" "}
-              <span className="text-blue-400">Production Systems</span>
+              <span className="text-blue-600">Production Systems</span>
             </h2>
-            <p className="text-slate-400 text-xs sm:text-sm mt-2">
+            <p className="text-slate-600 text-xs sm:text-sm mt-2">
               A structured four-stage development pipeline engineered to
               eliminate delivery risks and ensure clean code deployment.
             </p>
@@ -425,15 +436,15 @@ const Expertise = () => {
                 key={i}
                 data-aos="fade-up"
                 data-aos-delay={i * 100}
-                className="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-xl hover:border-blue-500/50 transition-all flex flex-col justify-between"
+                className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-200 transition-all flex flex-col justify-between"
               >
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-slate-800">
+                <div className="relative aspect-[16/10] overflow-hidden border-b border-slate-100">
                   <img
                     src={st.image}
                     alt={st.title}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-blue-950/60 via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 bg-blue-600 text-white font-mono font-extrabold text-xs px-2.5 py-1 rounded-md shadow-md">
                     {st.num}
                   </span>
@@ -441,10 +452,10 @@ const Expertise = () => {
 
                 <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-base font-bold text-white">
+                    <h3 className="text-base font-bold text-slate-900">
                       {st.title}
                     </h3>
-                    <p className="text-xs text-slate-400 leading-relaxed mt-1.5">
+                    <p className="text-xs text-slate-600 leading-relaxed mt-1.5 mb-0">
                       {st.desc}
                     </p>
                   </div>
@@ -455,25 +466,25 @@ const Expertise = () => {
         </div>
       </section>
 
-      {/* SECTION 5 [LIGHT THEME]: Call To Action Banner */}
-      <section className="relative py-20 bg-blue-50/70 text-slate-900 text-center overflow-hidden border-b border-blue-100">
+      {/* SECTION 5 [DARK PRODUCTS THEME]: Call To Action Banner */}
+      <section className="relative py-16 sm:py-20 bg-gradient-to-r from-blue-950 via-blue-950/95 to-blue-900/90 text-white text-center overflow-hidden">
         <div
-          className="relative max-w-3xl mx-auto px-4 sm:px-6 z-10"
+          className="relative max-w-2xl mx-auto px-4 sm:px-6 z-10"
           data-aos="fade-up"
         >
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-3 tracking-tight">
             Ready to Build Your{" "}
-            <span className="text-blue-600">Custom Software</span>?
+            <span className="text-blue-300">Custom Software</span>?
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto mb-8 font-normal">
+          <p className="text-blue-200/90 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto mb-8 font-normal">
             Get in touch with our engineering team to review your requirements, receive an estimate, or view live demos.
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-[#0b1329] hover:bg-blue-600 text-white font-semibold text-xs tracking-wider uppercase px-8 py-3.5 rounded-xl transition-all shadow-md no-underline"
+            className="inline-flex items-center gap-2 bg-white hover:bg-blue-50 !text-blue-950 font-semibold text-xs px-6 py-3 rounded-xl transition-all shadow-md !no-underline"
           >
             <span>Schedule a Free Consultation</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </section>

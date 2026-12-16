@@ -62,62 +62,58 @@ const FRAMEWORK_PILLARS = [
 
 const STATS = [
   { value: 99.99, suffix: '%', decimals: 2, label: 'Production Availability', accent: 0 },
-  { value: 24, suffix: '/7/365', decimals: 0, label: 'Active Monitoring', accent: 2 },
-  { value: 3, suffix: '+ Years', decimals: 0, label: 'Lifecycle Stability', accent: 1 },
+  { value: 24, suffix: '/7/365', decimals: 0, label: 'Active Monitoring', accent: 1 },
+  { value: 3, suffix: '+ Years', decimals: 0, label: 'Lifecycle Stability', accent: 2 },
 ];
 
 const MotionLink = motion(Link);
 
 /* ---------------------------------------------------------------------- */
-/*  COLOR TOKENS                                                           */
-/*  Ink #0F172A · Slate #475569 · Base #FFFFFF/#F8FAFC (unchanged)         */
-/*  Three subtle accents rotate through cards/stats for quiet variety      */
-/*  instead of a single flat blue everywhere:                              */
-/*    Blue   #2563EB — systems / infrastructure                           */
-/*    Violet #6D5DD3 — intelligence / data                                */
-/*    Teal   #0F9D8C — interface / delivery                               */
+/*  COLOR TOKENS (Matched to Products Page Blue-950 / Blue-600 Palette)    */
 /* ---------------------------------------------------------------------- */
 
 const ACCENTS = [
   {
-    icon: 'text-[#2563EB]',
-    iconBg: 'bg-[#EFF4FF]',
-    hoverBg: 'group-hover:bg-[#2563EB]',
-    tagBorder: 'border-[#2563EB]/15',
-    tagText: 'text-[#2563EB]',
-    bar: 'from-[#2563EB] to-[#93C5FD]',
-    tint: 'text-[#2563EB]/[0.05]',
-    blob: 'bg-[#2563EB]/10',
+    icon: 'text-blue-600',
+    iconDark: 'text-blue-300',
+    iconBg: 'bg-blue-50',
+    hoverBg: 'group-hover:bg-blue-600',
+    tagBorder: 'border-blue-200',
+    tagText: 'text-blue-600',
+    bar: 'from-blue-600 to-blue-400',
+    tint: 'text-blue-600/[0.06]',
+    blob: 'bg-blue-600/10',
   },
   {
-    icon: 'text-[#6D5DD3]',
-    iconBg: 'bg-[#F2F0FB]',
-    hoverBg: 'group-hover:bg-[#6D5DD3]',
-    tagBorder: 'border-[#6D5DD3]/15',
-    tagText: 'text-[#6D5DD3]',
-    bar: 'from-[#6D5DD3] to-[#C4B8F0]',
-    tint: 'text-[#6D5DD3]/[0.05]',
-    blob: 'bg-[#6D5DD3]/10',
+    icon: 'text-blue-700',
+    iconDark: 'text-blue-300',
+    iconBg: 'bg-blue-50',
+    hoverBg: 'group-hover:bg-blue-700',
+    tagBorder: 'border-blue-200',
+    tagText: 'text-blue-700',
+    bar: 'from-blue-700 to-sky-400',
+    tint: 'text-blue-700/[0.06]',
+    blob: 'bg-blue-700/10',
   },
   {
-    icon: 'text-[#0F9D8C]',
-    iconBg: 'bg-[#EBF8F6]',
-    hoverBg: 'group-hover:bg-[#0F9D8C]',
-    tagBorder: 'border-[#0F9D8C]/15',
-    tagText: 'text-[#0F9D8C]',
-    bar: 'from-[#0F9D8C] to-[#8FE0D6]',
-    tint: 'text-[#0F9D8C]/[0.05]',
-    blob: 'bg-[#0F9D8C]/10',
+    icon: 'text-sky-600',
+    iconDark: 'text-sky-300',
+    iconBg: 'bg-blue-50',
+    hoverBg: 'group-hover:bg-sky-600',
+    tagBorder: 'border-blue-200',
+    tagText: 'text-sky-600',
+    bar: 'from-blue-500 to-indigo-400',
+    tint: 'text-sky-600/[0.06]',
+    blob: 'bg-sky-500/10',
   },
 ];
 
-/* Soft, low-opacity blurred fields used behind the hero and closing CTA — */
-/* the one deliberate "signature" color moment, kept quiet everywhere else */
-const AmbientField = () => (
+/* Soft ambient glow orbs matching Products Hero and dark bands */
+const AmbientField = ({ dark = false }) => (
   <div className="pointer-events-none absolute inset-0 overflow-hidden">
-    <div className="absolute -top-24 -left-16 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-[#2563EB]/10 blur-3xl" />
-    <div className="absolute top-1/3 -right-20 w-80 sm:w-[26rem] h-80 sm:h-[26rem] rounded-full bg-[#6D5DD3]/10 blur-3xl" />
-    <div className="absolute -bottom-28 left-1/3 w-72 sm:w-80 h-72 sm:h-80 rounded-full bg-[#0F9D8C]/10 blur-3xl" />
+    <div className={`absolute -top-24 -left-16 w-80 sm:w-96 h-80 sm:h-96 rounded-full blur-3xl ${dark ? 'bg-blue-600/25' : 'bg-blue-500/10'}`} />
+    <div className={`absolute top-1/3 -right-20 w-80 sm:w-[26rem] h-80 sm:h-[26rem] rounded-full blur-3xl ${dark ? 'bg-blue-700/25' : 'bg-blue-600/10'}`} />
+    <div className={`absolute -bottom-28 left-1/3 w-72 sm:w-80 h-72 sm:h-80 rounded-full blur-3xl ${dark ? 'bg-indigo-600/20' : 'bg-sky-500/10'}`} />
   </div>
 );
 
@@ -205,7 +201,7 @@ const IllustrationIntelligence = ({ uid }) => {
         <motion.line
           key={i}
           x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y}
-          stroke="#6D5DD3" strokeWidth="1" strokeOpacity="0.3"
+          stroke="#2563EB" strokeWidth="1" strokeOpacity="0.3"
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}
@@ -216,7 +212,7 @@ const IllustrationIntelligence = ({ uid }) => {
         <motion.circle
           key={i}
           cx={n.x} cy={n.y} r={i % 3 === 0 ? 4 : 3}
-          fill="#6D5DD3"
+          fill="#2563EB"
           initial={{ opacity: 0, scale: 0 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
@@ -227,7 +223,7 @@ const IllustrationIntelligence = ({ uid }) => {
         <motion.circle
           key={`pulse-${i}`}
           cx={nodes[i].x} cy={nodes[i].y} r="4"
-          stroke="#A78BFA" strokeWidth="1" fill="none"
+          stroke="#60A5FA" strokeWidth="1" fill="none"
           animate={{ r: [4, 12, 4], opacity: [0.6, 0, 0.6] }}
           transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.3, ease: 'easeOut' }}
         />
@@ -240,15 +236,15 @@ const IllustrationInterface = ({ uid }) => (
   <svg viewBox="0 0 220 120" className="w-full h-full" fill="none">
     <defs>
       <linearGradient id={`iface-fill-${uid}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#0F9D8C" stopOpacity="0.14" />
-        <stop offset="100%" stopColor="#0F9D8C" stopOpacity="0.02" />
+        <stop offset="0%" stopColor="#2563EB" stopOpacity="0.14" />
+        <stop offset="100%" stopColor="#2563EB" stopOpacity="0.02" />
       </linearGradient>
     </defs>
 
     {/* back window */}
     <motion.rect
       x="70" y="14" width="120" height="78" rx="6"
-      fill={`url(#iface-fill-${uid})`} stroke="#0F9D8C" strokeOpacity="0.35" strokeWidth="1.25"
+      fill={`url(#iface-fill-${uid})`} stroke="#2563EB" strokeOpacity="0.35" strokeWidth="1.25"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 14 }}
       viewport={{ once: true }}
@@ -257,7 +253,7 @@ const IllustrationInterface = ({ uid }) => (
     {/* front window */}
     <motion.rect
       x="30" y="30" width="120" height="78" rx="6"
-      fill="#F8FAFC" stroke="#0F9D8C" strokeWidth="1.5"
+      fill="#F8FAFC" stroke="#2563EB" strokeWidth="1.5"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 30 }}
       viewport={{ once: true }}
@@ -265,21 +261,21 @@ const IllustrationInterface = ({ uid }) => (
     />
     <motion.rect
       x="30" y="30" width="120" height="16" rx="6"
-      fill="#0F9D8C" fillOpacity="0.12"
+      fill="#2563EB" fillOpacity="0.12"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: 0.35 }}
     />
     {[0, 1, 2].map((i) => (
-      <circle key={i} cx={40 + i * 8} cy="38" r="2" fill="#0F9D8C" fillOpacity="0.5" />
+      <circle key={i} cx={40 + i * 8} cy="38" r="2" fill="#2563EB" fillOpacity="0.5" />
     ))}
 
     {[0, 1, 2].map((i) => (
       <motion.rect
         key={`line-${i}`}
         x="42" y={58 + i * 14} width={i === 1 ? 60 : 84} height="6" rx="3"
-        fill="#0F9D8C" fillOpacity="0.18"
+        fill="#2563EB" fillOpacity="0.18"
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
@@ -290,7 +286,7 @@ const IllustrationInterface = ({ uid }) => (
 
     {/* cursor sweep */}
     <motion.circle
-      r="3" fill="#0F9D8C"
+      r="3" fill="#2563EB"
       animate={{ offsetDistance: ['0%', '100%'] }}
       style={{ offsetPath: "path('M42 58 L126 58 L42 72 L102 72')" }}
       transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
@@ -391,15 +387,15 @@ const HeroImage = () => {
         style={{ rotateX: rx, rotateY: ry }}
         animate={{ y: [0, -10, 0] }}
         transition={{ y: { duration: 5, repeat: Infinity, ease: 'easeInOut' } }}
-        className="relative w-full max-w-sm lg:max-w-md aspect-[4/5] lg:max-h-[70vh] rounded-2xl overflow-hidden image-frame-shadow border border-[#E2E8F0] bg-[#F1F5F9]"
+        className="relative w-full max-w-sm lg:max-w-md aspect-[4/5] lg:max-h-[70vh] rounded-2xl overflow-hidden shadow-2xl border border-blue-800/80 bg-blue-900/40"
       >
         <img
           src={A1}
           alt="Keyan Corporate System Engineering Workspace Portfolio"
-          className="w-full h-full object-cover grayscale-[20%] contrast-[105%]"
+          className="w-full h-full object-cover contrast-[105%]"
         />
-        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/40 to-transparent p-6 z-10 text-white">
-          <span className="text-[10px] uppercase tracking-widest text-[#93C5FD] font-mono font-bold block mb-1">
+        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-blue-950 via-blue-950/80 to-transparent p-6 z-10 text-white">
+          <span className="text-[10px] uppercase tracking-widest text-blue-300 font-mono font-bold block mb-1">
             Production System Architecture
           </span>
           <h3 className="text-sm font-bold font-body">Resilient Infrastructure & Codebase Deployment</h3>
@@ -430,68 +426,69 @@ const About = () => {
         }}
       />
 
-      {/* ===================== HERO SECTION ===================== */}
-      <section className="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 border-b border-[#E2E8F0] bg-gradient-to-b from-[#F8FAFC] to-[#FFFFFF]">
-        <AmbientField />
+      {/* ===================== HERO SECTION (Matched to Products Hero) ===================== */}
+      <section className="relative min-h-[85vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 border-b border-blue-900/50 bg-gradient-to-r from-blue-950 via-blue-950/95 to-blue-900/90 text-white overflow-hidden">
+        <AmbientField dark />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[length:24px_24px] opacity-30 pointer-events-none" />
         <motion.div
-          className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
+          className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           initial="hidden"
           animate="show"
           variants={stagger(0.15)}
         >
           {/* Hero Copy Block */}
-          <motion.div variants={fadeUp} className="lg:col-span-7 space-y-6 sm:space-y-8">
+          <motion.div variants={fadeUp} className="lg:col-span-7 space-y-5 sm:space-y-6">
             <motion.div
               variants={fadeUp}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#E2E8F0] text-xs font-semibold uppercase tracking-wider text-[#2563EB] bg-[#EFF6FF]"
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase text-blue-300 bg-blue-900/60 border border-blue-700/60 rounded-full px-3.5 py-1 shadow-sm"
             >
               <motion.span
                 animate={{ rotate: [0, 15, -10, 0] }}
                 transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1 }}
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
               </motion.span>
               <span>01 // ARCHITECTURE & DELIVERY</span>
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
-              className="font-body text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0F172A] leading-[1.1]"
+              className="font-body text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12]"
             >
               We build the digital infrastructure{' '}
-              <span className="font-serif-editorial font-normal text-[#6D5DD3]">
+              <span className="text-blue-300">
                 behind modern business models.
               </span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              className="text-base sm:text-lg text-[#475569] font-normal leading-relaxed max-w-2xl"
+              className="text-sm sm:text-base text-blue-200/90 font-normal leading-relaxed max-w-2xl"
             >
               Keyan acts as a dedicated extension of your technology team. We design, build, and maintain custom web platforms, reliable cloud infrastructure, and intelligent software systems that stay fast and stable under heavy daily use.
             </motion.p>
 
-            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4 pt-2">
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3 pt-1">
               <MotionLink
                 to="/contact"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="group inline-flex items-center gap-2.5 font-body font-semibold text-sm bg-[#2563EB] text-white px-7 py-3.5 rounded-lg transition-colors shadow-md hover:bg-[#1D4ED8]"
+                className="group inline-flex items-center gap-2 font-body font-semibold text-xs bg-white !text-blue-950 px-5 py-2.5 rounded-xl transition-all shadow-md hover:bg-blue-50 !no-underline"
               >
-                Get a Free Consultation
+                <span>Get a Free Consultation</span>
                 <motion.span
                   className="inline-flex"
                   animate={{ x: [0, 4, 0] }}
                   transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
                 >
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </motion.span>
               </MotionLink>
               <motion.a
                 href="#capabilities"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center font-body font-semibold text-sm border border-[#CBD5E1] text-[#475569] px-7 py-3.5 rounded-lg transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                className="inline-flex items-center font-body font-semibold text-xs border border-blue-700/80 !text-white px-5 py-2.5 rounded-xl transition-all hover:bg-blue-900/60 !no-underline"
               >
                 Explore What We Build
               </motion.a>
@@ -504,7 +501,7 @@ const About = () => {
       </section>
 
       {/* ===================== SECTION 02: EDITORIAL REVERSE MASONRY ===================== */}
-      <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white border-b border-[#E2E8F0]">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
           {/* Image Block Left */}
@@ -519,23 +516,23 @@ const About = () => {
               variants={fadeRight}
               whileHover={{ scale: 1.015 }}
               transition={{ duration: 0.4 }}
-              className="col-span-8 rounded-xl overflow-hidden border border-[#E2E8F0] aspect-[4/3] lg:max-h-[50vh] image-frame-shadow bg-[#F1F5F9]"
+              className="col-span-8 rounded-2xl overflow-hidden border border-slate-200/90 aspect-[4/3] lg:max-h-[50vh] image-frame-shadow bg-slate-100"
             >
               <img src={A1} alt="Operations Strategy Core" className="w-full h-full object-cover" />
             </motion.div>
             <motion.div
               variants={fadeRight}
-              className="col-span-4 rounded-xl bg-gradient-to-br from-[#EBF8F6] to-[#F8FAFC] border border-[#0F9D8C]/15 p-4 sm:p-6 flex flex-col justify-between text-[#0F172A]"
+              className="col-span-4 rounded-2xl bg-blue-50/70 border border-blue-100 p-4 sm:p-6 flex flex-col justify-between text-slate-900"
             >
               <motion.div
                 animate={{ opacity: [1, 0.5, 1] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <Command className="w-6 h-6 text-[#0F9D8C]" />
+                <Command className="w-6 h-6 text-blue-600" />
               </motion.div>
               <div>
                 <h4 className="font-body font-bold text-xs sm:text-sm tracking-tight leading-tight">Real Data Over Guesswork.</h4>
-                <p className="text-[10px] sm:text-[11px] text-[#475569] mt-1">Tested for Performance.</p>
+                <p className="text-[10px] sm:text-[11px] text-slate-500 mt-1 mb-0">Tested for Performance.</p>
               </div>
             </motion.div>
           </motion.div>
@@ -548,16 +545,16 @@ const About = () => {
             viewport={{ once: true, margin: '-100px' }}
             variants={stagger(0.12)}
           >
-            <motion.span variants={fadeLeft} className="text-xs font-bold text-[#2563EB] uppercase tracking-widest font-body block">
+            <motion.span variants={fadeLeft} className="text-xs font-bold text-blue-600 uppercase tracking-widest font-body block">
               02 / Alignment Strategy
             </motion.span>
-            <motion.h2 variants={fadeLeft} className="font-body text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+            <motion.h2 variants={fadeLeft} className="font-body text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
               Software built to handle heavy daily operations without slowing down.
             </motion.h2>
-            <motion.p variants={fadeLeft} className="text-sm sm:text-base leading-relaxed text-[#475569]">
+            <motion.p variants={fadeLeft} className="text-sm sm:text-base leading-relaxed text-slate-600">
               Your business applications need to be fast, reliable, and always online. We test and optimize every feature from day one so your software handles sudden traffic spikes, intensive daily tasks, and critical business operations smoothly.
             </motion.p>
-            <motion.div variants={fadeLeft} className="pt-4 grid grid-cols-3 gap-4 border-t border-[#E2E8F0]">
+            <motion.div variants={fadeLeft} className="pt-4 grid grid-cols-3 gap-4 border-t border-slate-100">
               {STATS.map((s, i) => (
                 <StatCounter
                   key={i}
@@ -574,9 +571,10 @@ const About = () => {
         </div>
       </section>
 
-      {/* ===================== SECTION 03: CORPORATE VALUE PILLARS ===================== */}
-      <section className="py-20 lg:py-28 border-b border-[#E2E8F0] bg-[#F8FAFC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      {/* ===================== SECTION 03: CORPORATE VALUE PILLARS (DARK PRODUCTS THEME) ===================== */}
+      <section className="relative py-20 lg:py-24 border-b border-blue-900/60 bg-blue-950 text-white overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[length:24px_24px] opacity-40 pointer-events-none" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-10 lg:gap-12 items-start">
             <motion.div
               className="lg:col-span-1 space-y-2"
@@ -585,8 +583,8 @@ const About = () => {
               viewport={{ once: true, margin: '-100px' }}
               variants={fadeUp}
             >
-              <span className="text-xs font-bold text-[#475569] uppercase tracking-widest font-body">03 / Core Standards</span>
-              <h3 className="font-body text-2xl lg:text-xl font-extrabold text-[#0F172A]">Our Engineering Standards</h3>
+              <span className="text-xs font-bold text-blue-400 uppercase tracking-widest font-body">03 / Core Standards</span>
+              <h3 className="font-body text-2xl lg:text-xl font-extrabold text-white">Our Engineering Standards</h3>
             </motion.div>
             <motion.div
               className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
@@ -603,10 +601,10 @@ const About = () => {
                     variants={fadeUp}
                     whileHover={{ y: -6 }}
                     transition={{ duration: 0.3 }}
-                    className="relative overflow-hidden space-y-3 bg-white p-6 rounded-xl border border-[#E2E8F0] shadow-sm hover:shadow-lg hover:border-[#CBD5E1] transition-shadow"
+                    className="relative overflow-hidden space-y-3 bg-blue-900/40 p-6 rounded-2xl border border-blue-800/80 shadow-lg hover:border-blue-500/80 transition-all"
                   >
                     <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${ACCENTS[idx % 3].bar}`} />
-                    <div className={`flex items-center gap-2 ${ACCENTS[idx % 3].icon}`}>
+                    <div className="flex items-center gap-2 text-blue-300">
                       <motion.div
                         initial={{ scale: 0, rotate: -90 }}
                         whileInView={{ scale: 1, rotate: 0 }}
@@ -615,10 +613,10 @@ const About = () => {
                       >
                         <PillarIcon className="w-4 h-4" />
                       </motion.div>
-                      <span className="font-body font-bold text-[10px] uppercase tracking-wider text-[#475569]">Standard 0{idx + 1}</span>
+                      <span className="font-body font-bold text-[10px] uppercase tracking-wider text-blue-300">Standard 0{idx + 1}</span>
                     </div>
-                    <h4 className="text-sm font-bold text-[#0F172A] font-body">{pillar.title}</h4>
-                    <p className="text-xs text-[#475569] leading-relaxed">{pillar.desc}</p>
+                    <h4 className="text-sm font-bold text-white font-body">{pillar.title}</h4>
+                    <p className="text-xs text-blue-200/80 leading-relaxed mb-0">{pillar.desc}</p>
                   </motion.div>
                 );
               })}
@@ -628,7 +626,7 @@ const About = () => {
       </section>
 
       {/* ===================== SECTION 04: PREMIUM CAPABILITIES GRID ===================== */}
-      <section id="capabilities" className="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white border-b border-[#E2E8F0]">
+      <section id="capabilities" className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto w-full space-y-12">
           <motion.div
             className="max-w-2xl space-y-2"
@@ -637,8 +635,8 @@ const About = () => {
             viewport={{ once: true, margin: '-100px' }}
             variants={fadeUp}
           >
-            <span className="text-xs font-bold text-[#2563EB] uppercase tracking-widest font-body">04 / Core Capabilities</span>
-            <h2 className="font-body text-3xl font-extrabold tracking-tight text-[#0F172A]">What We Build & Engineer</h2>
+            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest font-body">04 / Core Capabilities</span>
+            <h2 className="font-body text-3xl font-extrabold tracking-tight text-slate-900">What We Build & Engineer</h2>
           </motion.div>
 
           <motion.div
@@ -658,12 +656,12 @@ const About = () => {
                   variants={fadeUp}
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.3 }}
-                  className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] hover:shadow-lg hover:border-[#CBD5E1] flex flex-col group relative overflow-hidden transition-shadow"
+                  className="rounded-2xl border border-slate-200/90 bg-white hover:shadow-xl hover:border-blue-200 flex flex-col group relative overflow-hidden transition-all"
                 >
                   <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${accent.bar} z-10`} />
 
                   {/* Illustration panel */}
-                  <div className="h-28 sm:h-32 bg-[#F8FAFC] border-b border-[#E2E8F0] overflow-hidden">
+                  <div className="h-28 sm:h-32 bg-blue-50/50 border-b border-blue-100 overflow-hidden">
                     <Illustration uid={idx} />
                   </div>
 
@@ -671,17 +669,17 @@ const About = () => {
                     <div className="space-y-4 relative z-10">
                       <div className="flex items-center justify-between">
                         <motion.div
-                          className={`p-2.5 rounded-lg ${accent.iconBg} ${accent.icon} ${accent.hoverBg} group-hover:text-white transition-colors duration-200`}
+                          className={`p-2.5 rounded-lg ${accent.iconBg} ${accent.icon} ${accent.hoverBg} group-hover:text-white transition-colors duration-200 border border-blue-100`}
                           whileHover={{ rotate: 12, scale: 1.08 }}
                         >
                           <IconComponent className="w-4 h-4" />
                         </motion.div>
-                        <span className={`font-body text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${accent.tagBorder} ${accent.tagText} bg-[#F8FAFC]`}>
+                        <span className={`font-body text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${accent.tagBorder} ${accent.tagText} bg-blue-50/60`}>
                           {cap.tag}
                         </span>
                       </div>
-                      <h3 className="font-body font-bold text-base text-[#0F172A] tracking-tight pt-2">{cap.title}</h3>
-                      <p className="text-xs leading-relaxed text-[#475569]">{cap.body}</p>
+                      <h3 className="font-body font-bold text-base text-slate-900 tracking-tight pt-2">{cap.title}</h3>
+                      <p className="text-xs leading-relaxed text-slate-600">{cap.body}</p>
                     </div>
 
                     <motion.div
@@ -699,38 +697,37 @@ const About = () => {
         </div>
       </section>
 
-      {/* ===================== SECTION 05: CLOSURE & FOOTER COMBINED ===================== */}
-      <section className="relative py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFFFFF] to-[#F8FAFC]">
-        <AmbientField />
+      {/* ===================== SECTION 05: CLOSURE CTA (Matched to Products CTA) ===================== */}
+      <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-950 via-blue-950/95 to-blue-900/90 text-white overflow-hidden">
+        <AmbientField dark />
         <motion.div
-          className="relative z-10 max-w-3xl mx-auto text-center space-y-6"
+          className="relative z-10 max-w-2xl mx-auto text-center space-y-5"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '-100px' }}
           variants={stagger(0.12)}
         >
-          <motion.span variants={fadeUp} className="text-xs font-bold text-[#2563EB] uppercase tracking-widest font-body block">
+          <motion.span variants={fadeUp} className="text-xs font-bold text-blue-300 uppercase tracking-widest font-body block">
             05 / Work With Us
           </motion.span>
-          <motion.h2 variants={fadeUp} className="font-body text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+          <motion.h2 variants={fadeUp} className="font-body text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
             Let's build a reliable software foundation together.
           </motion.h2>
-          <motion.p variants={fadeUp} className="text-sm sm:text-base text-[#475569] max-w-lg mx-auto leading-relaxed">
+          <motion.p variants={fadeUp} className="text-xs sm:text-sm text-blue-200/90 max-w-lg mx-auto leading-relaxed">
             Share your project goals, technical questions, or business ideas with us. Our engineering leads will review your needs and give you an honest, clear plan with realistic estimates.
           </motion.p>
-          <motion.div variants={fadeUp} className="pt-4">
+          <motion.div variants={fadeUp} className="pt-2">
             <MotionLink
               to="/contact"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              className="inline-flex items-center justify-center font-body font-semibold text-xs uppercase tracking-wider bg-[#0F172A] text-white px-8 py-3.5 rounded-lg shadow-md hover:bg-[#1E293B] transition-colors"
+              className="inline-flex items-center justify-center gap-2 font-body font-semibold text-xs bg-white !text-blue-950 px-6 py-3 rounded-xl shadow-md hover:bg-blue-50 transition-all !no-underline"
             >
-              Get a Free Consultation
+              <span>Get a Free Consultation</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </MotionLink>
           </motion.div>
         </motion.div>
-
-        
       </section>
     </div>
   );
