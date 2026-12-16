@@ -5,10 +5,8 @@ import 'aos/dist/aos.css';
 
 // Asset Imports
 import P1 from '../../aessts/Photos/A16.jpg'; // CRM Engine
-import P2 from '../../aessts/Photos/A12.png'; // Hostel Hub
 import P3 from '../../aessts/Photos/A8.jpg';  // Project Leads System
-import P4 from '../../aessts/products/inetz.png';  // INetz Platform
-import P5 from '../../aessts/Photos/A5.jpg';  // AI Voice Core
+import LiveSitePreview from '../Common/LiveSitePreview';
 
 const Projects = () => {
   useEffect(() => {
@@ -177,10 +175,10 @@ const Projects = () => {
                 <span className="text-[10px] font-bold uppercase tracking-widest bg-blue-50 border border-blue-100 text-blue-700 px-3 py-1 rounded-md">Automation & FinTech</span>
               </div>
               <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight group-hover:text-blue-600 transition-colors duration-300">
-                Smart Hostel & Property Management Platform
+                ZayoStays — Smart Hostel & Managed Residences Platform
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                A complete facility operations platform that automates room allocation, student check-ins, recurring fee payments, and maintenance requests across multi-branch hostels.
+                A complete facility operations platform (ZayoStays) that automates room allocation, resident check-ins, recurring fee payments, and maintenance requests across multi-branch hostels.
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {["React", "Java", "Spring Boot", "AWS", "Hibernate"].map((tag) => (
@@ -190,15 +188,24 @@ const Projects = () => {
                 ))}
               </div>
               <div className="pt-4 border-t border-slate-100">
-                <a href="#" className="text-[11px] font-bold tracking-wider uppercase inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 transition-all">
-                  <i className="fa-solid fa-cloud-arrow-up text-xs"></i> AWS Live Instance Workspace
+                <a
+                  href="https://hostel-web-three.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-bold tracking-wider uppercase inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 transition-all"
+                >
+                  <i className="fa-solid fa-cloud-arrow-up text-xs"></i> Visit ZayoStays Live
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-6 lg:order-1">
               <div className="relative rounded-2xl overflow-hidden bg-white border border-slate-200 p-2 shadow-inner group-hover:border-blue-300 transition-colors duration-500">
-                <img src={P2} className="w-full h-64 sm:h-80 object-cover rounded-xl transform group-hover:rotate-1 group-hover:scale-[1.01] transition-transform duration-500" alt="Hostel Portal Frame" />
+                <LiveSitePreview
+                  url="https://hostel-web-three.vercel.app/"
+                  title="ZayoStays Hostel Management Live Website"
+                  className="rounded-xl"
+                />
               </div>
             </div>
           </div>
@@ -272,15 +279,24 @@ const Projects = () => {
                 ))}
               </div>
               <div className="pt-4 border-t border-slate-200">
-                <a href="#" className="text-[11px] font-bold tracking-wider uppercase inline-flex items-center gap-2 text-amber-600 hover:text-amber-700 transition-all">
-                  <i className="fa-brands fa-github text-sm"></i> Full Platform Repository
+                <a
+                  href="https://inetztech.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-bold tracking-wider uppercase inline-flex items-center gap-2 text-amber-600 hover:text-amber-700 transition-all"
+                >
+                  <i className="fa-solid fa-globe text-xs"></i> Visit Live Website
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-6">
               <div className="relative rounded-2xl overflow-hidden bg-white border border-slate-200 p-2 shadow-sm group-hover:border-amber-300 transition-colors duration-500">
-                <img src={P4} className="w-full h-64 sm:h-80 object-cover rounded-xl transform group-hover:scale-[1.01] transition-transform duration-500" alt="Academic Workspace Portal" />
+                <LiveSitePreview
+                  url="https://inetztech.com/"
+                  title="iNetz Technologies Live Website"
+                  className="rounded-xl"
+                />
               </div>
             </div>
           </div>
@@ -310,23 +326,24 @@ const Projects = () => {
                 ))}
               </div>
               <div className="pt-4 border-t border-slate-100">
-                <a href="#" className="text-[11px] font-bold tracking-wider uppercase inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-700 transition-all">
-                  <i className="fa-solid fa-chart-line text-xs"></i> View Live Demo Metrics
+                <a
+                  href="https://inetz-assessment.onrender.com/candidate/portal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-bold tracking-wider uppercase inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-700 transition-all"
+                >
+                  <i className="fa-solid fa-chart-line text-xs"></i> Visit Candidate Portal
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-6 lg:order-1 relative">
               <div className="relative rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 p-2 shadow-sm group-hover:border-cyan-300 transition-colors duration-500">
-                <img src={P5} className="w-full h-64 sm:h-80 object-cover rounded-xl transform group-hover:scale-[1.005] transition-transform duration-500" alt="AI Neural Monitor Console" />
-                {/* Floating animated dashboard window */}
-                <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl p-4 font-mono text-[9px] text-slate-600 shadow-xl hidden sm:block transform group-hover:-translate-y-1 transition-transform duration-500">
-                  <p className="text-cyan-600 font-bold">&gt; system.neural_bridge.initialize()</p>
-                  <p className="text-slate-400 mt-0.5">Stream target: aws_isolated_cluster_2026</p>
-                  <p className="text-emerald-600 font-semibold flex items-center gap-1">
-                    <span className="w-1 h-1 bg-emerald-500 rounded-full animate-ping"></span> Status: 200 OK (Verified Execution)
-                  </p>
-                </div>
+                <LiveSitePreview
+                  url="https://inetz-assessment.onrender.com/candidate/portal"
+                  title="AI Voice Interview & Candidate Assessment Portal"
+                  className="rounded-xl"
+                />
               </div>
             </div>
           </div>

@@ -5,7 +5,7 @@ import 'aos/dist/aos.css';
 import { Boxes, Handshake, ArrowRight, ShieldCheck } from 'lucide-react';
 
 // Image Assets (Relative paths matching your structure)
-import H1 from '../../aessts/Photos/A9.png'; // Architectural background exterior image
+import H1 from '../../aessts/Photos/hero_showcase.jpg'; // Enterprise software architecture showcase visual
 import H2 from '../../aessts/Photos/A4.png'; // Team sitting together image
 import WhoWeAre from './WhoWeAre';
 import Services from './Services';
@@ -104,30 +104,40 @@ const Home = () => {
             </div>
 
             {/* Right Column Visual Mockup */}
-            <div className="lg:col-span-6 relative" data-aos="fade-left">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+            <div className="lg:col-span-6 relative mt-4 lg:mt-0" data-aos="fade-left">
+              <div className="absolute -inset-4 bg-gradient-to-tr from-blue-600/25 via-sky-500/15 to-indigo-600/25 rounded-3xl blur-2xl opacity-75 pointer-events-none" />
+
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-[#070e24] group">
                 <img
                   src={H1}
-                  className="w-full h-[420px] object-cover"
-                  alt="Keyan Software Solutions headquarters exterior"
+                  className="w-full h-[360px] sm:h-[420px] object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  alt="Keyan Software Solutions enterprise software architecture"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030a1c]/50 via-transparent to-transparent" />
-              </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030a1c]/85 via-transparent to-transparent pointer-events-none" />
 
-              {/* Floating credibility card */}
-              <div
-                className="absolute -bottom-6 -left-6 bg-white text-slate-900 rounded-2xl shadow-2xl px-5 py-4 flex items-center gap-3 max-w-[230px]"
-                data-aos="fade-up"
-                data-aos-delay="300"
-              >
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
-                  <ShieldCheck className="w-5 h-5" strokeWidth={1.75} />
-                </div>
-                <div>
-                  <p className="text-sm font-bold leading-none">Trusted Delivery</p>
-                  <p className="text-xs text-slate-500 mt-1 leading-snug">
-                    Enterprise-grade software, built to last.
-                  </p>
+                {/* Sleek embedded glassmorphism credibility card */}
+                <div
+                  className="absolute bottom-4 inset-x-4 bg-slate-900/80 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xl"
+                  data-aos="fade-up"
+                  data-aos-delay="250"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 text-blue-400 flex items-center justify-center flex-shrink-0">
+                      <ShieldCheck className="w-5 h-5" strokeWidth={1.85} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-white leading-tight">
+                        Trusted Delivery
+                      </div>
+                      <div className="text-xs text-slate-300 mt-0.5 truncate">
+                        Enterprise-grade software, built to last.
+                      </div>
+                    </div>
+                  </div>
+                  <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 text-xs font-semibold flex-shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>99.9% Uptime</span>
+                  </div>
                 </div>
               </div>
             </div>

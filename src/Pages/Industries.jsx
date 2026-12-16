@@ -28,8 +28,7 @@ import {
 } from 'lucide-react';
 
 // Product Assets
-import inetzImg from '../aessts/products/inetz.png';
-import hostelImg from '../aessts/products/hostel.png';
+import LiveSitePreview from '../Components/Common/LiveSitePreview';
 
 // Client Logos
 import microsoftLogo from '../aessts/clients/microsoft.png';
@@ -488,17 +487,17 @@ export default function Industries() {
 
                 <div className="lg:col-span-6">
                   <div className="rounded-2xl border border-slate-200 overflow-hidden shadow-lg bg-slate-50 p-2">
-                    <img
-                      src={inetzImg}
-                      alt="iNetz Technologies Live Website Showcase"
-                      className="w-full h-auto rounded-xl object-cover shadow-sm transition-transform duration-500 hover:scale-[1.01]"
+                    <LiveSitePreview
+                      url="https://inetztech.com/"
+                      title="iNetz Technologies Live Website Showcase"
+                      className="rounded-xl shadow-sm"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* SPOTLIGHT 2: HOSPITALITY & FACILITY MANAGEMENT (HMS) */}
+            {/* SPOTLIGHT 2: HOSPITALITY & FACILITY MANAGEMENT (ZAYOSTAYS) */}
             <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden p-6 sm:p-10 transition-all hover:shadow-2xl">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-6 lg:order-2 space-y-5">
@@ -512,11 +511,11 @@ export default function Industries() {
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                    Hostel Management System (HMS): Smart Building & Property Management Platform
+                    ZayoStays: Smart Hostel & Managed Residences Platform
                   </h3>
 
                   <p className="text-slate-600 text-sm leading-relaxed">
-                    Designed for multi-branch PG and student hostel networks, HMS automates bed allocation, recurring student fee collections, digital entry logging, and maintenance ticket resolution across 180+ hostels.
+                    Designed for multi-branch PG and student hostel networks, ZayoStays automates bed allocation, recurring resident fee collections, digital entry logging, stay discovery, and maintenance ticket resolution across 180+ hostels.
                   </p>
 
                   <div className="grid grid-cols-2 gap-3 pt-2">
@@ -532,19 +531,19 @@ export default function Industries() {
 
                   <div className="pt-3 flex flex-wrap items-center gap-4">
                     <a
-                      href="https://www.brindhavanamhostels.com/"
+                      href="https://hostel-web-three.vercel.app/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md !no-underline"
                     >
-                      <span>Explore brindhavanamhostels.com</span>
+                      <span>Explore ZayoStays</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                     <Link
                       to="/products#hms"
                       className="text-xs font-bold text-slate-700 hover:text-amber-600 transition-colors inline-flex items-center gap-1 !no-underline"
                     >
-                      <span>View HMS Product Specs</span>
+                      <span>View ZayoStays Product Specs</span>
                       <ChevronRight className="w-4 h-4" />
                     </Link>
                   </div>
@@ -552,10 +551,10 @@ export default function Industries() {
 
                 <div className="lg:col-span-6 lg:order-1">
                   <div className="rounded-2xl border border-slate-200 overflow-hidden shadow-lg bg-slate-50 p-2">
-                    <img
-                      src={hostelImg}
-                      alt="Hostel Management System Portal"
-                      className="w-full h-auto rounded-xl object-cover shadow-sm transition-transform duration-500 hover:scale-[1.01]"
+                    <LiveSitePreview
+                      url="https://hostel-web-three.vercel.app/"
+                      title="ZayoStays Hostel Management Live Website"
+                      className="rounded-xl shadow-sm"
                     />
                   </div>
                 </div>

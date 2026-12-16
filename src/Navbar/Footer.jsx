@@ -180,8 +180,8 @@ const Footer = () => {
 
           {/* Core Brand Statement Frame */}
           <div className="sm:col-span-2 md:col-span-4 space-y-4">
-            <div className="flex items-center gap-2 text-white font-black text-xl tracking-wider select-none">
-              <span className="text-blue-500 tracking-tighter"></span> KEYAN SOFTWARE SOLUTIONS
+            <div className="flex items-center gap-2 text-white font-display font-extrabold text-lg sm:text-xl tracking-tight select-none">
+              KEYAN SOFTWARE SOLUTIONS
             </div>
             <p className="text-[13px] leading-relaxed text-slate-400 max-w-sm">
               Engineering intelligent, scalable software architectures for global businesses that refuse to stand still.

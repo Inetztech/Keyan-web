@@ -1,13 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  GraduationCap, Building2, Mic, ArrowRight, ChevronRight,
+  GraduationCap, Building2, Mic, ArrowRight, ChevronRight, ChevronDown,
   Users, KeyRound, Headphones, TrendingUp, ShieldCheck,
   BedDouble, Wallet, Wrench, FileAudio, BarChart3, Sparkles, Briefcase, ExternalLink,
-  BookOpen, Award, Mail, Copy, Check, MessageSquare
+  BookOpen, Award, Mail, Copy, Check, MessageSquare, Target, BellRing, ClipboardList
 } from 'lucide-react';
 
-import inetzImg from '../aessts/products/inetz.png';
-import hostelImg from '../aessts/products/hostel.png';
+import LiveSitePreview from '../Components/Common/LiveSitePreview';
 
 /* ---------------- helpers ---------------- */
 
@@ -54,13 +53,107 @@ function useCountUp(target, inView, duration = 1400) {
 
 const PRODUCTS = [
   {
-    id: 'inetz',
+    id: 'hms',
     index: '01',
     theme: 'light',
     reverse: false,
+    icon: Building2,
+    domain: 'hostel-web-three.vercel.app',
+    liveUrl: 'https://hostel-web-three.vercel.app/',
+    embedLive: true,
+    eyebrow: 'Hostel & Managed Residences Platform',
+    name: 'ZayoStays',
+    tagline: 'Every room, every fee, every request — run from a single dashboard.',
+    description:
+      'ZayoStays gives hostel and PG operators real-time visibility into occupancy, fees, and maintenance. Wardens stop chasing paperwork and start managing every hostel property and student booking from wherever they are.',
+    features: [
+      { icon: BedDouble, title: 'Live occupancy', text: 'See exactly which beds are filled, vacant, or under maintenance across every block, updated in real time.' },
+      { icon: Wallet, title: 'Fee tracking', text: 'Collect payments, send reminders, and flag overdue accounts automatically.' },
+      { icon: Wrench, title: 'Maintenance requests', text: 'Residents log issues directly; staff get alerts and can close them out from the same screen.' },
+    ],
+    stats: [
+      { value: 180, suffix: '+', label: 'Hostels onboarded' },
+      { value: 65000, suffix: '+', label: 'Beds managed' },
+      { value: 40, suffix: '%', label: 'Less time on manual admin' },
+    ],
+    image: null,
+    imageAlt: 'ZayoStays Hostel Management Live Website',
+  },
+  {
+    id: 'ai-voice-interview',
+    index: '02',
+    theme: 'dark',
+    reverse: true,
+    icon: Mic,
+    domain: 'inetz-assessment.onrender.com',
+    liveUrl: 'https://inetz-assessment.onrender.com/candidate/portal',
+    embedLive: true,
+    eyebrow: 'Hiring & assessment',
+    name: 'AI Voice Interview',
+    tagline: 'AI voice interviews that scale your hiring without losing the human read.',
+    description:
+      'AI Voice Interview lets candidates interview by voice with an AI interviewer on their own schedule. Every session is transcribed and scored against your role criteria, so recruiters review a scorecard instead of scrubbing through recordings.',
+    features: [
+      { icon: Headphones, title: 'Interview anytime', text: 'Candidates complete a natural, spoken interview whenever it suits them, no scheduling back-and-forth.' },
+      { icon: FileAudio, title: 'Live transcription', text: 'Every answer is transcribed and time-stamped as the interview happens.' },
+      { icon: BarChart3, title: 'Structured scoring', text: 'Responses are scored against the criteria you set, giving every candidate a consistent, defensible evaluation.' },
+    ],
+    stats: [
+      { value: 500, suffix: '+', label: 'Interviews conducted' },
+      { value: 70, suffix: '%', label: 'Faster time-to-shortlist' },
+      { value: 4.8, suffix: '/5', label: 'Candidate experience rating' },
+    ],
+    image: null,
+    imageAlt: 'AI Voice Interview & Candidate Assessment Portal',
+  },
+  {
+    id: 'lead-desk',
+    index: '03',
+    theme: 'light',
+    reverse: false,
+    icon: Target,
+    domain: 'lms-frontend-inetz.vercel.app',
+    liveUrl: 'https://lms-frontend-inetz.vercel.app/',
+    embedLive: true,
+    eyebrow: 'Lead Management System',
+    name: 'Lead Desk',
+    tagline: 'Better conversations start here. Keep every lead, follow-up, and conversation in one place.',
+    description:
+      'Lead Desk is a focused lead management workspace built to give sales and admissions teams a clearer view of their pipeline. Track incoming leads, manage assignments, stay on top of follow-ups, and monitor your team’s progress without messy spreadsheets.',
+    features: [
+      {
+        icon: ClipboardList,
+        title: 'Organize Leads & Assignments',
+        text: 'Capture every incoming inquiry in one shared workspace and assign leads to the right team member with clear ownership.',
+      },
+      {
+        icon: BellRing,
+        title: 'Stay on Top of Follow-Ups',
+        text: 'Keep every conversation and scheduled follow-up in one place so no potential customer or opportunity slips through the cracks.',
+      },
+      {
+        icon: TrendingUp,
+        title: "See Your Team's Progress",
+        text: 'Get a clearer, real-time view of your entire sales pipeline, active conversations, and conversion performance across the team.',
+      },
+    ],
+    stats: [
+      { value: 100, suffix: '%', label: 'Centralized lead tracking' },
+      { value: 24, suffix: '/7', label: 'Workspace access' },
+      { value: 1, suffix: ' Hub', label: 'For leads, chats & follow-ups' },
+    ],
+    image: null,
+    imageAlt: 'Lead Desk - Lead Management Workspace Live Website',
+  },
+  {
+    id: 'inetz',
+    index: '04',
+    theme: 'dark',
+    reverse: true,
     icon: GraduationCap,
     domain: 'inetztech.com',
     liveUrl: 'https://inetztech.com/',
+    embedLive: true,
     eyebrow: 'Courses • Internships • Job Placement',
     name: 'iNetz Technologies',
     tagline: 'Stop Learning Only in Theory. Start Building Real Projects & Get Hired.',
@@ -88,66 +181,14 @@ const PRODUCTS = [
       { value: 10000, suffix: '+', label: 'Internships Completed' },
       { value: 95, suffix: '%', label: 'Placement Success Rate' },
     ],
-    image: inetzImg,
+    image: null,
     imageAlt: 'iNetz Technologies - Courses, Internships and Job Placement Platform',
-  },
-  {
-    id: 'hms',
-    index: '02',
-    theme: 'dark',
-    reverse: true,
-    icon: Building2,
-    domain: 'brindhavanamhostels.com',
-    liveUrl: 'https://www.brindhavanamhostels.com/',
-    eyebrow: 'Facilities platform',
-    name: 'Hostel Management System',
-    tagline: 'Every room, every fee, every request — run from a single dashboard.',
-    description:
-      'The Hostel Management System gives hostel and PG operators real-time visibility into occupancy, fees, and maintenance. Wardens stop chasing paperwork and start managing the building from wherever they are.',
-    features: [
-      { icon: BedDouble, title: 'Live occupancy', text: 'See exactly which beds are filled, vacant, or under maintenance across every block, updated in real time.' },
-      { icon: Wallet, title: 'Fee tracking', text: 'Collect payments, send reminders, and flag overdue accounts automatically.' },
-      { icon: Wrench, title: 'Maintenance requests', text: 'Residents log issues directly; staff get alerts and can close them out from the same screen.' },
-    ],
-    stats: [
-      { value: 180, suffix: '+', label: 'Hostels onboarded' },
-      { value: 65000, suffix: '+', label: 'Beds managed' },
-      { value: 40, suffix: '%', label: 'Less time on manual admin' },
-    ],
-    image: hostelImg,
-    imageAlt: 'Hostel Management System Dashboard',
-  },
-  {
-    id: 'ai-voice-interview',
-    index: '03',
-    theme: 'light',
-    reverse: false,
-    icon: Mic,
-    domain: 'aivoiceinterview.io',
-    liveUrl: null,
-    eyebrow: 'Hiring & assessment',
-    name: 'AI Voice Interview',
-    tagline: 'AI voice interviews that scale your hiring without losing the human read.',
-    description:
-      'AI Voice Interview lets candidates interview by voice with an AI interviewer on their own schedule. Every session is transcribed and scored against your role criteria, so recruiters review a scorecard instead of scrubbing through recordings.',
-    features: [
-      { icon: Headphones, title: 'Interview anytime', text: 'Candidates complete a natural, spoken interview whenever it suits them, no scheduling back-and-forth.' },
-      { icon: FileAudio, title: 'Live transcription', text: 'Every answer is transcribed and time-stamped as the interview happens.' },
-      { icon: BarChart3, title: 'Structured scoring', text: 'Responses are scored against the criteria you set, giving every candidate a consistent, defensible evaluation.' },
-    ],
-    stats: [
-      { value: 500, suffix: '+', label: 'Interviews conducted' },
-      { value: 70, suffix: '%', label: 'Faster time-to-shortlist' },
-      { value: 4.8, suffix: '/5', label: 'Candidate experience rating' },
-    ],
-    image: 'https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'AI Voice Interview Engine',
   },
 ];
 
 /* ---------------- LIVE IFRAME / SCREENSHOT BROWSER FRAME ---------------- */
 
-function BrowserFrame({ domain, image, liveUrl, alt, dark }) {
+function BrowserFrame({ domain, image, liveUrl, embedLive, alt, dark }) {
   return (
     <div className={`rounded-2xl overflow-hidden shadow-xl border transition-all duration-300 ${
       dark ? 'border-blue-800/80 bg-blue-900/40 shadow-blue-950/40' : 'border-slate-200/90 bg-white shadow-slate-200/80'
@@ -180,35 +221,39 @@ function BrowserFrame({ domain, image, liveUrl, alt, dark }) {
             }`}
           >
             <span>Visit Site</span>
-            <ExternalLink className="w-3 h-3 text-blue-600" />
+            <ExternalLink className="w-3 h-3" />
           </a>
         ) : (
           <div className="w-16" />
         )}
       </div>
 
-      {/* Embedded High-Resolution Website Mockup */}
+      {/* Embedded Live Website or High-Resolution Screenshot */}
       <div className="relative w-full overflow-hidden bg-white group">
-        <a
-          href={liveUrl || '#'}
-          target={liveUrl ? '_blank' : '_self'}
-          rel={liveUrl ? 'noopener noreferrer' : ''}
-          className="block w-full relative cursor-pointer"
-        >
-          <img
-            src={image}
-            alt={alt}
-            className="w-full h-auto object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
-          />
-          {liveUrl && (
-            <div className="absolute inset-0 bg-blue-950/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-              <span className="bg-white/95 text-slate-900 text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5 border border-slate-200">
-                <span>Open {domain}</span>
-                <ExternalLink className="w-3.5 h-3.5 text-blue-600" />
-              </span>
-            </div>
-          )}
-        </a>
+        {embedLive && liveUrl ? (
+          <LiveSitePreview url={liveUrl} title={alt} />
+        ) : (
+          <a
+            href={liveUrl || '#'}
+            target={liveUrl ? '_blank' : '_self'}
+            rel={liveUrl ? 'noopener noreferrer' : ''}
+            className="block w-full relative cursor-pointer"
+          >
+            <img
+              src={image}
+              alt={alt}
+              className="w-full h-auto object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
+            />
+            {liveUrl && (
+              <div className="absolute inset-0 bg-blue-950/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                <span className="bg-white/95 text-slate-900 text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5 border border-slate-200">
+                  <span>Open {domain}</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-blue-600" />
+                </span>
+              </div>
+            )}
+          </a>
+        )}
       </div>
     </div>
   );
@@ -244,11 +289,11 @@ function Hero() {
             </h1>
 
             <p className={`fade-up delay-2 ${inView ? 'in' : ''} mt-3.5 text-xs sm:text-sm text-blue-200/90 max-w-lg leading-relaxed`}>
-              Alongside custom engineering for our enterprise clients, we develop and scale proprietary software platforms—showcasing live systems across career acceleration, facility management, and AI-driven hiring.
+              Alongside custom engineering for our enterprise clients, we develop and scale proprietary software platforms—showcasing live systems across career acceleration, facility management, AI-driven hiring, and sales lead management.
             </p>
 
             <div className={`fade-up delay-3 ${inView ? 'in' : ''} mt-6 flex flex-wrap items-center gap-3`}>
-              <a href="#inetz" className="group inline-flex items-center gap-2 bg-white !text-blue-950 hover:bg-blue-50 font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md !no-underline">
+              <a href="#hms" className="group inline-flex items-center gap-2 bg-white !text-blue-950 hover:bg-blue-50 font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md !no-underline">
                 <span>Explore products</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </a>
@@ -265,23 +310,27 @@ function Hero() {
                 <span className="text-[10px] text-blue-400 font-mono">v2.4 Live</span>
               </div>
 
-              {PRODUCTS.map((p) => {
+              {PRODUCTS.slice(0, 3).map((p) => {
                 const Icon = p.icon;
                 return (
                   <a
                     key={p.id}
                     href={`#${p.id}`}
-                    className="group flex items-center justify-between bg-blue-950/70 border border-blue-800/60 hover:border-blue-500/80 rounded-xl p-3 transition-all duration-200 hover:scale-[1.02] shadow-sm no-underline"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document.getElementById(p.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    className="group flex items-center justify-between bg-blue-950/70 border border-blue-800/60 hover:border-blue-500/80 rounded-xl p-3 transition-all duration-200 hover:scale-[1.02] shadow-sm !no-underline"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-lg bg-blue-800/50 border border-blue-700/50 flex items-center justify-center flex-none group-hover:bg-blue-600 transition-colors">
                         <Icon className="w-4 h-4 text-blue-200 group-hover:text-white" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-white text-xs sm:text-sm font-bold truncate group-hover:text-blue-300 transition-colors">
+                        <p className="text-white text-xs sm:text-sm font-bold truncate group-hover:text-blue-300 transition-colors mb-0">
                           {p.name}
                         </p>
-                        <p className="text-blue-300/80 text-[11px] truncate">
+                        <p className="text-blue-300/80 text-[11px] truncate mb-0">
                           {p.eyebrow}
                         </p>
                       </div>
@@ -290,6 +339,20 @@ function Hero() {
                   </a>
                 );
               })}
+
+              {PRODUCTS.length > 3 && (
+                <a
+                  href={`#${PRODUCTS[3].id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById(PRODUCTS[3].id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="group flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-blue-950/60 border border-blue-800/60 hover:border-blue-500/80 hover:bg-blue-900/70 text-xs font-semibold !text-blue-200 hover:!text-white transition-all !no-underline cursor-pointer"
+                >
+                  <span>View More</span>
+                  <ChevronDown className="w-3.5 h-3.5 transition-transform group-hover:translate-y-0.5" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -323,7 +386,7 @@ function ProductSection({ product }) {
     <section
       id={product.id}
       ref={ref}
-      className={`relative py-8 lg:py-10 border-b z-10 ${
+      className={`relative py-8 lg:py-10 border-b z-10 scroll-mt-20 ${
         dark ? 'bg-blue-950 border-blue-900/60 text-white' : 'bg-white border-slate-100 text-slate-900'
       }`}
     >
@@ -356,6 +419,7 @@ function ProductSection({ product }) {
                 domain={product.domain}
                 image={product.image}
                 liveUrl={product.liveUrl}
+                embedLive={product.embedLive}
                 alt={product.imageAlt}
                 dark={dark}
               />
